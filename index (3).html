@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real Estate Onboarding</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjQgMC41IDI2IDI2Ij4KICA8cmVjdCB4PSItMC40IiB5PSIwLjUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgcng9IjUiIGZpbGw9IiMyRjc4RUIiLz4KICA8cGF0aCBkPSJNMTguNTQ3MSAyMi40Mjk0SDIyLjI0ODFWNC41NzM0M0gxOC4zMDY0TDEyLjYxMzUgMTQuNzM2NUw2Ljk4MDgxIDQuNTczNDNIMy4wMDkwM1YyMi40Mjk0SDYuNzEwMDFWMTAuNjA4MUwxMS42MjA2IDE5LjQxMkgxMy42MzY1TDE4LjU0NzEgMTAuNjA4MVYyMi40Mjk0WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --primary: #1677FF;
+  --primary-dark: #0F5FD6;
+  --accent: #2F78EB;
+  --bg: #FAFAF9;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --card: #ffffff;
+  --text: #020817;
+  --muted: #64748b;
+  --border: #e5e7eb;
+  --good: #1e7b4f;
+  --good-bg: #e7f5ee;
+  --bad: #b3261e;
+  --bad-bg: #fdecea;
+  --warn-bg: #fff7e6;
+  --tint: #eef5ff;
+  --radius: 10px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); line-height: 1.55; }
+a { color: var(--primary); }
+.container { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  background: #fff; color: var(--text); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px; gap: 16px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { height: 24px; width: auto; display: block; }
+.brand > div { border-left: 1px solid var(--border); padding-left: 12px; }
+.brand-name { font-weight: 700; font-size: 17px; }
+.brand-sub { font-size: 14px; color: var(--muted); }
+.topnav { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.topnav a, .topnav button.linklike { color: var(--text); text-decoration: none; }
+.topnav a:hover, .topnav button.linklike:hover { color: var(--primary); }
+.topnav .who { color: var(--muted); }
+.topnav #signout { border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; }
+
+/* ---------- generic ---------- */
+h1 { font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; margin: 0 0 10px; }
+h3 { font-size: 16px; margin: 20px 0 6px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: 18px;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--primary); color: #fff; border: 0; border-radius: 8px;
+  padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn.secondary { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+.btn.secondary:hover { background: #f0f3f7; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.small { padding: 6px 12px; font-size: 13px; }
+button.linklike { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; color: var(--primary); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.error { color: var(--bad); background: var(--bad-bg); padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.notice { color: var(--good); background: var(--good-bg); padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+
+/* ---------- forms ---------- */
+label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+input, select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px;
+  font-family: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* ---------- login ---------- */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login-card { width: 100%; max-width: 400px; }
+.login-card { padding: 34px 32px; box-shadow: 0 10px 30px rgba(2,8,23,.06); }
+.login-card .logo { display: block; height: 30px; margin: 0 auto 22px; }
+.login-card h1 { text-align: center; font-size: 28px; }
+.login-card .sub { text-align: center; color: var(--muted); margin-bottom: 8px; }
+.login-card .btn { width: 100%; justify-content: center; margin-top: 18px; }
+.demo-hint { margin-top: 16px; font-size: 13px; background: var(--warn-bg); border-radius: 8px; padding: 10px 12px; }
+
+/* ---------- progress ---------- */
+.progress { height: 8px; background: #e7eaf0; border-radius: 99px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+
+/* ---------- dashboard ---------- */
+.section-card { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; }
+.section-num {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--serif); font-size: 20px;
+  background: var(--tint); color: var(--primary); font-weight: 700;
+}
+.section-card.done .section-num { background: var(--good-bg); color: var(--good); }
+.section-card.locked { opacity: .6; }
+.badge {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px;
+  background: #eef1f5; color: var(--muted);
+}
+.badge.good { background: var(--good-bg); color: var(--good); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.accent { background: var(--tint); color: var(--primary-dark); }
+
+/* ---------- lesson ---------- */
+.lesson-head { margin-bottom: 14px; }
+.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.lesson-body { font-size: 16px; }
+.lesson-body ul, .lesson-body ol { padding-left: 22px; }
+.lesson-body li { margin: 5px 0; }
+.callout { background: var(--tint); border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 6px; margin: 16px 0; }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--accent); }
+.callout.good { background: var(--good-bg); border-left-color: var(--good); }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f5f7fa; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 10px; }
+.dots { display: flex; gap: 6px; }
+.dots span { width: 9px; height: 9px; border-radius: 50%; background: #d5dbe4; }
+.dots span.on { background: var(--primary); }
+.dots span.seen { background: #9cc2ff; }
+
+/* ---------- quiz ---------- */
+.question { border-top: 1px solid var(--border); padding: 18px 0; }
+.question:first-of-type { border-top: 0; }
+.q-prompt { font-weight: 600; margin-bottom: 10px; }
+.option {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; margin: 6px 0; cursor: pointer; font-weight: 400; font-size: 15px;
+}
+.option:hover { background: #f6f8fb; }
+.option input { width: auto; margin-top: 4px; }
+.option.correct { border-color: var(--good); background: var(--good-bg); }
+.option.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.explain { font-size: 14px; margin-top: 8px; padding: 8px 12px; border-radius: 6px; background: #f3f5f8; }
+.result-box { text-align: center; padding: 28px 20px; }
+.result-score { font-family: var(--serif); font-size: 56px; font-weight: 600; }
+.result-box.pass .result-score { color: var(--good); }
+.result-box.fail .result-score { color: var(--bad); }
+
+/* ---------- admin ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.stat .v { font-family: var(--serif); font-size: 32px; font-weight: 600; }
+.stat .l { font-size: 13px; color: var(--muted); }
+.admin-table td.num, .admin-table th.num { text-align: center; }
+.admin-table tr.clickable { cursor: pointer; }
+.admin-table tr.clickable:hover td { background: #f6f8fb; }
+.invite-grid { display: grid; grid-template-columns: 1fr 1fr 160px auto; gap: 10px; align-items: end; }
+.invite-grid label { margin-top: 0; }
+@media (max-width: 720px) {
+  .invite-grid { grid-template-columns: 1fr; }
+  .section-card { grid-template-columns: 40px 1fr; }
+  .section-card > :last-child { grid-column: 1 / -1; }
+}
+
+body:has(.demo-banner:not([hidden])) { padding-bottom: 34px; }
+.demo-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #020817; color: #fff;
+  font-size: 13px; text-align: center; padding: 6px 10px;
+}
+.demo-banner code { background: rgba(255,255,255,.15); padding: 1px 5px; border-radius: 4px; }
+
+/* ---------- admin tabs ---------- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tabs a { padding: 10px 16px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--text); }
+.tabs a.on { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* ---------- content editor ---------- */
+.editor { padding-bottom: 120px; }
+textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+  font: inherit; font-size: 15px; resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+label.check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin-top: 14px; }
+label.check input { width: auto; }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #f5f7fa;
+  border: 1px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0;
+}
+.tool {
+  background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px;
+  font-size: 13px; cursor: pointer; color: var(--text);
+}
+.tool:hover { border-color: var(--primary); color: var(--primary); }
+.rich {
+  min-height: 160px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 0 0 8px 8px;
+  background: #fff; outline: none;
+}
+.rich:focus { box-shadow: 0 0 0 2px var(--primary) inset; }
+textarea.raw { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; min-height: 220px; border-radius: 0 0 8px 8px; }
+.opt-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; padding: 4px 6px; border-radius: 8px; }
+.opt-row input[type=radio] { width: 18px; height: 18px; flex: none; accent-color: var(--good); }
+.opt-row.is-answer { background: var(--good-bg); }
+.opt-letter { font-weight: 700; color: var(--muted); width: 16px; text-align: center; flex: none; }
+.btn.danger, .btn.secondary.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
+.save-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -6px 20px rgba(2,8,23,.06);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 12px max(20px, calc((100vw - 980px) / 2 + 20px));
+}
+body:has(.demo-banner:not([hidden])) .save-bar { bottom: 30px; }
+#save-msg { flex: 1; }
+
+</style>
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <div class="brand">
+      <img id="brand-logo" alt="" />
+      <div>
+        <div class="brand-name" id="brand-name"></div>
+        <div class="brand-sub" id="brand-sub"></div>
+      </div>
+    </div>
+    <nav class="topnav" id="topnav"></nav>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <div id="demo-banner" class="demo-banner" hidden>
+    Demo mode: data is saved in this browser only. Connect Supabase in <code>js/config.js</code> for real logins.
+  </div>
+
+  <!-- Supabase client (only used when configured) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+/* ===== js/config.js ===== */
+// =============================================================
+//  App configuration — edit this file to brand and connect the app
+// =============================================================
+window.APP_CONFIG = {
+  // ---- Branding -------------------------------------------------
+  companyName: "MaxHome",                // shown in the header and login page
+  appName: "Real Estate Onboarding",           // shown under the company name
+  logo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ1IiBoZWlnaHQ9IjI3IiB2aWV3Qm94PSIwIDAgMTQ1IDI3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGQ9Ik02Mi42OTM5IDAuNUgwVjI2LjVINjIuNjkzOVYwLjVaIiBmaWxsPSIjMkY3OEVCIi8+CiAgPHBhdGggZD0iTTE4LjU0NzEgMjIuNDI5NEgyMi4yNDgxVjQuNTczNDNIMTguMzA2NEwxMi42MTM1IDE0LjczNjVMNi45ODA4MSA0LjU3MzQzSDMuMDA5MDNWMjIuNDI5NEg2LjcxMDAxVjEwLjYwODFMMTEuNjIwNiAxOS40MTJIMTMuNjM2NUwxOC41NDcxIDEwLjYwODFWMjIuNDI5NFpNMzEuNjQxOSA0LjU3MzQzTDI0LjM2NjQgMjIuNDI5NEgyOC4xODE3TDI5LjkyMDggMTcuOTc5NUgzNi41NzY2TDM4LjM1MTggMjIuNDI5NEg0Mi4xNjExTDM0LjkxNTcgNC41NzM0M0gzMS42NDE5Wk0zNS45MDg2IDE1LjUzNzRIMzAuNTQwN0wzMy4yNzg4IDguNTIxMzZMMzUuOTA4NiAxNS41Mzc0Wk00Ni4yMTExIDQuNTczNDNINDIuMTg1Mkw0OC45NzMzIDEzLjYyNTVMNDIuNDAxOSAyMi40Mjk0SDQ2LjQyNzhMNTAuOTU5MiAxNi4wMzk0TDU1LjQ2NjYgMjIuNDI5NEg1OS40Njg1TDUyLjg5MSAxMy42MjU1TDU5LjY4NTEgNC41NzM0M0g1NS42ODMyTDUwLjk1OTIgMTEuMjExNkw0Ni4yMTExIDQuNTczNDNaIiBmaWxsPSJ3aGl0ZSIvPgogIDxwYXRoIGQ9Ik0xNDEuOTkxIDAuNUg2NS43MDI5VjEuNjI3OThIMTQxLjk5MVYwLjVaIiBmaWxsPSIjMkY3OEVCIi8+CiAgPHBhdGggZD0iTTE0MS45OTEgMjUuMzcySDY1LjcwMjlWMjYuNUgxNDEuOTkxVjI1LjM3MloiIGZpbGw9IiMyRjc4RUIiLz4KICA8cGF0aCBkPSJNODAuNzMwMyA0LjU3MzQySDc4Ljg3NjhWMTIuNTIwMUg2Ny41ODEzVjQuNTczNDJINjUuNzAzN1YyMi40Mjk0SDY3LjU4MTNWMTQuMDgyM0g3OC44NzY4VjIyLjQyOTRIODAuNzMwM1Y0LjU3MzQyWk04NC4yNDQ3IDEzLjUwMTRDODQuMjQ0NyAxNi4wODQ1IDg1LjM0IDE4LjI3MjggODYuNzEyIDE5Ljc1MDRDODguMTI2MiAyMS4yNzMyIDkwLjI5MjcgMjIuNTUzNSA5My4xODEyIDIyLjU1MzVDOTUuOTkxNiAyMi41NTM1IDk4LjE0NTkgMjEuMjk1OCA5OS41NTQxIDE5LjgyMzdDMTAwLjk2OCAxOC4zNTE3IDEwMi4xMTggMTYuMTYzNCAxMDIuMTE4IDEzLjUyNEMxMDIuMTE4IDEwLjk2OTEgMTAxLjAxIDguNzk3NzEgOTkuNjYyNCA3LjMxNDQyQzk4LjI2NjMgNS43ODAzNiA5Ni4wOTM5IDQuNDQ5MzQgOTMuMjA1MyA0LjQ0OTM0QzkwLjM4MjkgNC40NDkzNCA4OC4yNDY2IDUuNzA3MDQgODYuODIwNCA3LjE5MDM0Qzg1LjQwMDEgOC42NzM2NCA4NC4yNDQ3IDEwLjg1MDYgODQuMjQ0NyAxMy41MDE0Wk04Ni4xMjIzIDEzLjUwMTRDODYuMTIyMyAxMi41ODIxIDg2LjI5MDggMTEuNjc0MSA4Ni42MjE4IDEwLjc4M0M4Ny41NDI1IDguMzA3MDQgODkuNjY2OCA2LjA1NjcyIDkzLjE4MTIgNi4wNTY3MkM5NC4yMTYzIDYuMDU2NzIgOTUuMTY3MSA2LjI2NTM5IDk2LjAyNzcgNi42NzE0N0M5OC4zOTI3IDcuODA1MDkgMTAwLjI0IDEwLjIxMzMgMTAwLjI0IDEzLjUwMTRDMTAwLjI0IDE1LjU4ODIgOTkuMzk3NyAxNy4zNzA0IDk4LjMzMjUgMTguNjA1NUM5Ny4yMzcyIDE5Ljg3NDUgOTUuNTEwMSAyMC45Njg2IDkzLjE4MTIgMjAuOTY4NkM5Mi4xMjgxIDIwLjk2ODYgOTEuMTcxMyAyMC43NjU2IDkwLjMxMDcgMjAuMzUzOUM4Ny45MzM3IDE5LjIyMDMgODYuMTIyMyAxNi43OTUxIDg2LjEyMjMgMTMuNTAxNFpNMTIyLjUzNiAyMi40Mjk0SDEyNC40MTRWNC41NzM0MkgxMjIuNTEyTDExNS4wMjYgMTYuNzk1MUwxMDcuNTk0IDQuNTczNDJIMTA1LjY1NlYyMi40Mjk0SDEwNy41NFY3Ljc2NTYxTDExNC40ODQgMTkuMTA3NUgxMTUuNTg2TDEyMi41MzYgNy43NjU2MVYyMi40Mjk0Wk0xNDEuOTkyIDIwLjg3MjhIMTMxLjA3VjE0LjA1NDFIMTQwLjM4NVYxMi41NzA4SDEzMS4wN1Y2LjEzNTY3SDE0MS43NTFWNC41NzM0MkgxMjkuMTkyVjIyLjQyOTRIMTQxLjk5MlYyMC44NzI4WiIgZmlsbD0iIzJGNzhFQiIvPgo8L3N2Zz4K",             // wordmark shown in the header and login page
+  logoIncludesName: true,                      // true = the logo already shows the company name
+  favicon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjQgMC41IDI2IDI2Ij4KICA8cmVjdCB4PSItMC40IiB5PSIwLjUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiIgcng9IjUiIGZpbGw9IiMyRjc4RUIiLz4KICA8cGF0aCBkPSJNMTguNTQ3MSAyMi40Mjk0SDIyLjI0ODFWNC41NzM0M0gxOC4zMDY0TDEyLjYxMzUgMTQuNzM2NUw2Ljk4MDgxIDQuNTczNDNIMy4wMDkwM1YyMi40Mjk0SDYuNzEwMDFWMTAuNjA4MUwxMS42MjA2IDE5LjQxMkgxMy42MzY1TDE4LjU0NzEgMTAuNjA4MVYyMi40Mjk0WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==",
+  colors: {
+    primary: "#1677FF",      // buttons, links (MaxHome blue)
+    primaryDark: "#0F5FD6",  // hover states
+    accent: "#2F78EB",       // progress bars, highlights (MaxHome logo blue)
+  },
+
+  // ---- Training rules -------------------------------------------
+  passingPercent: 80,        // minimum quiz score to unlock the next section
+  requireAllPagesBeforeQuiz: true,  // learners must open every page before the quiz
+  revealAnswersOnFail: false,       // false = on a failed attempt, show which answers
+                                    // were wrong but not the correct ones
+
+  // ---- Backend (Supabase) ---------------------------------------
+  // Leave these empty to run in DEMO MODE: everything is stored in this
+  // browser only, with sample accounts. Fill them in (see README) to
+  // store real logins and scores in Supabase.
+  supabaseUrl: "",
+  supabaseAnonKey: "",
+};
+
+</script>
+  <script>
+/* ===== content/training.js ===== */
+// =============================================================
+//  TRAINING CONTENT
+//  Sections run in order. Each section = lesson pages + one quiz.
+//  Quizzes are numbered automatically (Quiz 1, Quiz 2, ...).
+//  A section unlocks when the previous section's quiz is passed
+//  (unless it has `alwaysOpen: true`).
+//
+//  Editing tips:
+//   - Page `body` is HTML. Keep the backticks (`) around it.
+//   - `answer` is the position of the correct option, starting at 0.
+//   - Never change an existing `id` after people have started:
+//     scores and progress are saved against it.
+//   - `source` is for reviewers only and is not shown to learners.
+//     "Onboarding Quiz Q#" / "Quarterly Quiz Q#" = from the draft quiz doc.
+//     "New" = written for this app from the State Differences module; needs review.
+//
+//  Content adapted from: State Differences Training Module (Draft v0.1,
+//  Nov 30, 2026) and Real Estate Knowledge Quizzes (Draft v0.1).
+// =============================================================
+
+const DISCLAIMER = `<div class="callout warn"><strong>Training, not legal advice.</strong> Rules change. Before relying on any item for a customer configuration, confirm it with the state real estate commission or the customer's broker of record.</div>`;
+
+window.TRAINING_CONTENT = {
+  title: "Real Estate Knowledge Program",
+  lastReviewed: "November 30, 2026",
+
+  sections: [
+    // ===========================================================
+    {
+      id: "baseline",
+      title: "The National Baseline",
+      summary: "Federal laws and industry rules that apply in every state.",
+      pages: [
+        {
+          id: "baseline-welcome",
+          title: "Welcome to the program",
+          body: `
+<p>Our ops team configures workflows and document requirements that depend on state law: <strong>who closes the deal, which disclosures are required, and when buyer agreements must be signed</strong>. A shared baseline of knowledge reduces configuration errors and helps you answer customer questions with confidence.</p>
+<p>The rules have also changed a lot since 2024: the NAR settlement, new MLS listing options, buyer agreement laws in Texas and Ohio, and the FinCEN reporting rule. This program covers all of them.</p>
+<h3>How this program works</h3>
+<ul>
+  <li>The program has four sections. Each one is a few short lesson pages, then a numbered quiz.</li>
+  <li>You need <strong>80% or higher</strong> on a quiz to unlock the next section. You can retake a quiz as often as you need to. Once you pass, you'll see an explanation for every answer.</li>
+  <li>Your progress saves automatically, so you can stop and come back later.</li>
+</ul>
+<h3>Recommended background courses (free)</h3>
+<ul>
+  <li><strong>Great Learning, "Real Estate Essentials":</strong> about 3 hours, from listing to closing.</li>
+  <li><strong>Coursera, Keller Williams Real Estate Agent certificate:</strong> selected modules, free to audit.</li>
+  <li><strong>Alison:</strong> an overview of US real estate licensing and regulation.</li>
+</ul>
+${DISCLAIMER}`,
+        },
+        {
+          id: "baseline-fair-housing-respa",
+          title: "Fair Housing and RESPA",
+          body: `
+<p>A few federal rules apply in every state. Each state adds its own rules on top of them.</p>
+<h3>Fair Housing Act</h3>
+<p>Discrimination in housing transactions based on a protected class is illegal everywhere in the US. Many states add <em>more</em> protected classes on top of the federal list, so the federal list is the minimum.</p>
+<h3>RESPA (Real Estate Settlement Procedures Act)</h3>
+<p>RESPA prohibits <strong>kickbacks and unearned fees</strong> for referring settlement business, such as title or lending. For example, a title company cannot pay an agent simply for sending a client its way.</p>
+<div class="callout"><strong>Why it matters for us:</strong> customers sometimes ask for referral or partner workflows. If money changes hands for a referral of settlement services, that is a RESPA question for the customer's broker or compliance team, not a configuration choice.</div>`,
+        },
+        {
+          id: "baseline-trid-lead",
+          title: "TRID and lead-based paint",
+          body: `
+<h3>TRID (TILA-RESPA Integrated Disclosure)</h3>
+<p>On most financed purchases, the buyer receives two key documents from the lender:</p>
+<ul>
+  <li><strong>Loan Estimate:</strong> early in the loan process.</li>
+  <li><strong>Closing Disclosure:</strong> at least <strong>three business days before closing</strong>.</li>
+</ul>
+<p>That three-day window is why a late change to a loan can push back a closing date.</p>
+<h3>Lead-based paint disclosure</h3>
+<p>Sellers of homes <strong>built before 1978</strong> must disclose known lead-based paint hazards and give the buyer the federal lead hazard pamphlet. This applies in every state. Some states, such as Massachusetts, add their own lead paint notification on top of it.</p>`,
+        },
+        {
+          id: "baseline-nar",
+          title: "The NAR settlement practice changes (2024)",
+          body: `
+<p>On <strong>August 17, 2024</strong>, practice changes from the National Association of REALTORS® (NAR) settlement took effect. Two changes matter most:</p>
+<ol>
+  <li><strong>Written buyer agreement before touring.</strong> An MLS participant working with a buyer must have a written agreement with that buyer <em>before touring a home</em>.</li>
+  <li><strong>No compensation offers in the MLS.</strong> Offers of compensation to buyer brokers can no longer be posted in the MLS. Compensation is now negotiated outside the MLS.</li>
+</ol>
+<div class="callout"><strong>Industry rule vs. state law:</strong> these are NAR and MLS rules, not federal law. Some states have since written similar requirements into state law (Texas and Ohio, covered in Section 3). When the two differ, a brokerage must follow whichever is stricter.</div>`,
+        },
+        {
+          id: "baseline-mls-options",
+          title: "Clear Cooperation and Multiple Listing Options",
+          body: `
+<h3>Clear Cooperation Policy</h3>
+<p>Once a listing is <strong>publicly marketed</strong>, it must be filed in the MLS <strong>within one business day</strong>.</p>
+<h3>Multiple Listing Options for Sellers (2025)</h3>
+<p>NAR adopted this policy on March 25, 2025 and required MLSs to implement it by September 30, 2025. It gives sellers more say over how a listing is marketed:</p>
+<ul>
+  <li><strong>Delayed marketing exempt listing:</strong> the seller directs a delay before the listing appears in IDX (other brokerages' websites) and syndication (portals). <strong>Each local MLS sets the length of the delay</strong>, and some chose zero days.</li>
+  <li><strong>Office exclusive exempt listing:</strong> at the seller's direction, the listing is not shared through the MLS and is not publicly marketed.</li>
+</ul>
+<p>For <em>any</em> exempt listing, <strong>the seller must sign a disclosure</strong>.</p>`,
+        },
+        {
+          id: "baseline-fincen",
+          title: "The FinCEN reporting rule",
+          body: `
+<p>FinCEN's Residential Real Estate Rule required reporting of certain <strong>all-cash (non-financed) transfers of residential property to legal entities and trusts</strong>, starting March 1, 2026.</p>
+<h3>Current status</h3>
+<ul>
+  <li><strong>March 19, 2026:</strong> a federal court in Texas vacated (set aside) the rule.</li>
+  <li><strong>May 2026:</strong> FinCEN appealed to the Fifth Circuit.</li>
+  <li><strong>Today:</strong> no reporting is currently required, but the rule could return if the appeal succeeds.</li>
+</ul>
+<div class="callout warn">Check the status of this rule every quarter. It is one of the items most likely to change.</div>
+<p>That completes the national baseline. Next is <strong>Quiz 1</strong>, which you need to pass to unlock Section 2.</p>`,
+        },
+      ],
+      quiz: {
+        id: "quiz-baseline",
+        title: "National Baseline",
+        questions: [
+          { id: "b1", source: "Onboarding Quiz Q1",
+            prompt: "Under the NAR practice changes that took effect August 17, 2024, when must an MLS participant working with a buyer have a written agreement in place?",
+            options: ["Before submitting an offer", "Before touring a home", "Before closing", "Only when the buyer pays the commission"],
+            answer: 1, explanation: "NAR and MLS rules require a written agreement before touring." },
+          { id: "b2", source: "Onboarding Quiz Q2",
+            prompt: "Which of these can no longer be posted in the MLS under the NAR settlement?",
+            options: ["List price", "Listing photos", "Offers of compensation to buyer brokers", "Property square footage"],
+            answer: 2, explanation: "Compensation offers were removed from the MLS; compensation is now negotiated off-MLS." },
+          { id: "b3", source: "Onboarding Quiz Q3",
+            prompt: "Under the Clear Cooperation Policy, once a listing is publicly marketed, how soon must it be filed in the MLS?",
+            options: ["Within one business day", "Within seven days", "Within 30 days", "There is no deadline"],
+            answer: 0, explanation: "Clear Cooperation requires MLS filing within one business day of public marketing." },
+          { id: "b4", source: "Onboarding Quiz Q4",
+            prompt: "What is required for a seller to use a \"delayed marketing exempt listing\"?",
+            options: ["The buyer's written consent", "A signed disclosure from the seller", "Approval from the state commission", "Nothing; the agent decides"],
+            answer: 1, explanation: "Both office exclusive and delayed marketing exempt listings require a signed seller disclosure." },
+          { id: "b5", source: "Onboarding Quiz Q5",
+            prompt: "The federal lead-based paint disclosure applies to homes built before which year?",
+            options: ["1950", "1978", "1990", "2000"],
+            answer: 1, explanation: "Federal law covers homes built before 1978." },
+          { id: "b6", source: "Onboarding Quiz Q6",
+            prompt: "On most financed purchases, the buyer must receive the Closing Disclosure at least how long before closing?",
+            options: ["One business day", "Three business days", "Seven days", "Ten days"],
+            answer: 1, explanation: "TRID requires the Closing Disclosure at least three business days before closing." },
+          { id: "b7", source: "New",
+            prompt: "What does RESPA prohibit?",
+            options: ["Dual agency without consent", "Kickbacks and unearned fees for referring settlement business", "Posting compensation offers in the MLS", "Selling homes built before 1978 without an inspection"],
+            answer: 1, explanation: "RESPA prohibits kickbacks and unearned fees for referring settlement business such as title or lending." },
+          { id: "b8", source: "New",
+            prompt: "How does the federal Fair Housing Act relate to state fair housing laws?",
+            options: ["State laws replace it", "It applies everywhere, and many states add more protected classes", "It only applies to rentals", "It only applies in states without their own law"],
+            answer: 1, explanation: "The federal Fair Housing Act applies in every state; many states add more protected classes on top of it." },
+          { id: "b9", source: "Quarterly Quiz Q1 (re-check before use)",
+            prompt: "What is the status of FinCEN's Residential Real Estate Reporting Rule as of late 2026?",
+            options: ["In effect, with reports due for all cash sales", "Vacated by a federal court in March 2026, with FinCEN's appeal pending", "Permanently repealed by Congress", "Delayed until 2030"],
+            answer: 1, explanation: "A federal court in Texas vacated the rule on March 19, 2026, and FinCEN appealed in May 2026." },
+          { id: "b10", source: "Quarterly Quiz Q2",
+            prompt: "If reinstated, which transfers would the FinCEN rule cover?",
+            options: ["All financed home purchases", "Non-financed transfers of residential property to legal entities or trusts", "Commercial leases over 10 years", "Any sale over $1 million"],
+            answer: 1, explanation: "The rule targets non-financed residential transfers to entities and trusts." },
+        ],
+      },
+    },
+
+    // ===========================================================
+    {
+      id: "categories",
+      title: "Where States Differ",
+      summary: "The six questions to work through for any new state.",
+      pages: [
+        {
+          id: "cat-intro-closing",
+          title: "Who runs the closing?",
+          body: `
+<p>When you start with a customer in a new state, work through the <strong>six questions</strong> in this section. They cover nearly every state-driven difference you'll see in a configuration.</p>
+<h3>Question 1: Who runs the closing?</h3>
+<ul>
+  <li><strong>Attorney states:</strong> a licensed attorney handles title, closing documents and funds. Examples: North Carolina and Massachusetts.</li>
+  <li><strong>Title and escrow states:</strong> a title or escrow company does. Examples: Texas and Ohio.</li>
+  <li>In some states, such as Florida, <strong>either</strong> may handle it.</li>
+</ul>
+<div class="callout"><strong>What it changes:</strong> the customer's main closing contact, and which documents arrive from whom.</div>`,
+        },
+        {
+          id: "cat-agency",
+          title: "What agency relationships are allowed?",
+          body: `
+<h3>Question 2: Agency relationships</h3>
+<p>"Agency" describes who the agent legally represents. States take different approaches:</p>
+<ul>
+  <li><strong>Dual agency with written consent:</strong> one agent represents both buyer and seller, with both parties' consent. Allowed in North Carolina and Ohio, for example.</li>
+  <li><strong>Designated agency or "intermediary":</strong> the broker oversees both sides, but different agents work with each party. Texas uses the intermediary arrangement.</li>
+  <li><strong>Transaction broker:</strong> the agent helps both parties without full representation. This is Florida's <em>default</em>.</li>
+</ul>
+<h3>Agency disclosure forms</h3>
+<p>Most states require a <strong>specific agency disclosure form at a specific moment</strong>, such as the first meeting, the first substantive contact, or before a showing. Both the form and its timing are things we often configure as required steps.</p>`,
+        },
+        {
+          id: "cat-buyer-agreement",
+          title: "When is a buyer agreement required?",
+          body: `
+<h3>Question 3: Written buyer agreement timing</h3>
+<p>Two sets of rules can apply:</p>
+<ul>
+  <li><strong>The NAR/MLS rule:</strong> a written agreement <em>before touring</em>.</li>
+  <li><strong>State law:</strong> some states set their own timing, such as before showing or before an offer.</li>
+</ul>
+<div class="callout"><strong>The key principle:</strong> a brokerage must meet <strong>whichever rule is stricter</strong>. For example, North Carolina's license law only requires the agreement by the time of the offer, but the MLS rule requires it before touring. So most NC brokerages get it before the first showing.</div>`,
+        },
+        {
+          id: "cat-disclosure",
+          title: "What must the seller disclose?",
+          body: `
+<h3>Question 4: Seller disclosures</h3>
+<p>States fall into two broad groups:</p>
+<ul>
+  <li><strong>A standard state seller disclosure form,</strong> such as Texas's Seller's Disclosure Notice, North Carolina's property disclosure statement, or Ohio's Residential Property Disclosure Form.</li>
+  <li><strong>No general form, but specific required notices,</strong> such as Massachusetts and Florida.</li>
+</ul>
+<p>Common <strong>specific notices</strong> to look for:</p>
+<ul>
+  <li>Flood (for example, Florida)</li>
+  <li>Septic (for example, Massachusetts Title 5)</li>
+  <li>Lead paint (federal, plus state additions)</li>
+  <li>HOA</li>
+  <li>Mineral rights (for example, North Carolina's mineral and oil and gas rights disclosure)</li>
+</ul>`,
+        },
+        {
+          id: "cat-contract-earnest",
+          title: "Contracts and earnest money",
+          body: `
+<h3>Question 5: How is the contract structured?</h3>
+<ul>
+  <li><strong>State-promulgated forms:</strong> Texas uses forms issued by its real estate commission (TREC), so contracts are consistent statewide.</li>
+  <li><strong>Association forms:</strong> most states use forms from a REALTOR® association.</li>
+  <li><strong>Two-step process:</strong> some states, such as Massachusetts, use a binding offer first and then a separate purchase and sale agreement.</li>
+</ul>
+<p><strong>Termination rights</strong> also differ: Texas has an option period, North Carolina has a due diligence period, and other states rely on inspection contingencies.</p>
+<h3>Question 6: How is earnest money handled?</h3>
+<p>Three things vary by state:</p>
+<ul>
+  <li><strong>Who holds it:</strong> the broker, the title company or an attorney.</li>
+  <li><strong>How fast</strong> it must be deposited.</li>
+  <li><strong>What happens to it</strong> if the buyer terminates.</li>
+</ul>
+<div class="callout">When a customer says something is "required by state law," confirm it with the <strong>state real estate commission or the customer's broker of record</strong>. Don't rely on a blog, a search engine summary, or another customer's setup in a different state.</div>`,
+        },
+      ],
+      quiz: {
+        id: "quiz-categories",
+        title: "Where States Differ",
+        questions: [
+          { id: "c1", source: "New",
+            prompt: "In an attorney state, who typically handles title, closing documents and funds?",
+            options: ["The listing agent", "A licensed attorney", "The buyer's lender", "The MLS"],
+            answer: 1, explanation: "In attorney states, a licensed attorney handles title, closing documents and funds." },
+          { id: "c2", source: "New",
+            prompt: "The NAR rule requires a buyer agreement before touring, and a state law requires it by the time of the offer. Which rule must the brokerage follow?",
+            options: ["Whichever is less strict", "Only the state law", "Whichever is stricter", "Only the NAR rule, since it is national"],
+            answer: 2, explanation: "A brokerage must meet whichever rule is stricter, which here is the NAR rule (before touring)." },
+          { id: "c3", source: "New",
+            prompt: "Which state uses contract forms promulgated by its real estate commission?",
+            options: ["Massachusetts", "Florida", "Texas", "Ohio"],
+            answer: 2, explanation: "Texas uses TREC-promulgated contract forms, so forms are consistent statewide." },
+          { id: "c4", source: "New",
+            prompt: "Which of these varies by state when it comes to earnest money?",
+            options: ["Who holds it", "How fast it must be deposited", "What happens to it on termination", "All of the above"],
+            answer: 3, explanation: "Who holds earnest money, how fast it must be deposited, and what happens on termination all vary by state." },
+          { id: "c5", source: "New",
+            prompt: "A state has no general seller disclosure form. What does that usually mean?",
+            options: ["Sellers never have to disclose anything", "There may still be specific required notices, such as flood, septic or lead paint", "The buyer must write the disclosure", "Only the federal Fair Housing notice applies"],
+            answer: 1, explanation: "States without a general form often still require specific notices, such as flood, septic, lead paint, HOA or mineral rights." },
+          { id: "c6", source: "New",
+            prompt: "Which brokerage relationship is the default in Florida?",
+            options: ["Dual agent", "Single agent", "Transaction broker", "Subagent"],
+            answer: 2, explanation: "Florida defaults to a transaction broker relationship unless another is agreed in writing." },
+          { id: "c7", source: "New",
+            prompt: "Most states require an agency disclosure form. What else do they usually specify?",
+            options: ["The color of the form", "The point in the relationship when it must be given", "That the buyer must notarize it", "That it is filed with the MLS"],
+            answer: 1, explanation: "States typically require a specific form at a specific point, such as the first meeting, the first substantive contact, or before a showing." },
+          { id: "c8", source: "Onboarding Quiz Q15",
+            prompt: "A customer says a document is required \"by state law.\" What is the best source to confirm it?",
+            options: ["A national real estate blog", "The state real estate commission or the customer's broker of record", "Another customer in a different state", "A general search engine summary"],
+            answer: 1, explanation: "Confirm state rules with the commission or the customer's broker of record." },
+        ],
+      },
+    },
+
+    // ===========================================================
+    {
+      id: "states",
+      title: "Starter States",
+      summary: "Texas, North Carolina, Massachusetts, Florida and Ohio.",
+      pages: [
+        {
+          id: "states-glance",
+          title: "The five starter states at a glance",
+          body: `
+<p>These five states cover much of our current customer base. We'll add more states as we onboard customers in them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>State</th><th>Closing handled by</th><th>Buyer agreement timing</th><th>Seller disclosure</th></tr></thead>
+<tbody>
+<tr><td><strong>Texas</strong></td><td>Title company</td><td>State law (Jan 1, 2026): before showing, or before an offer if there was no showing</td><td>Seller's Disclosure Notice for most resales</td></tr>
+<tr><td><strong>North Carolina</strong></td><td>Closing attorney</td><td>License law: by the offer. NAR/MLS rule: before touring</td><td>State property disclosure statement, plus mineral and oil and gas rights disclosure</td></tr>
+<tr><td><strong>Massachusetts</strong></td><td>Attorney</td><td>Follows the NAR/MLS rule</td><td>No general form; lead paint notification before the P&amp;S for pre-1978 homes; Title 5 septic</td></tr>
+<tr><td><strong>Florida</strong></td><td>Title company or attorney</td><td>Follows the NAR/MLS rule</td><td>Duty to disclose known material defects (case law); statutory flood disclosure</td></tr>
+<tr><td><strong>Ohio</strong></td><td>Title or escrow company</td><td>State law: before touring or making an offer</td><td>State Residential Property Disclosure Form</td></tr>
+</tbody></table></div>
+<p>The next five pages look at each state in more detail, including what each one means for MaxHome configurations.</p>`,
+        },
+        {
+          id: "states-texas",
+          title: "Texas",
+          body: `
+<ul>
+  <li><strong>Buyer agreement law:</strong> since <strong>January 1, 2026</strong>, Texas law requires a written agreement with a prospective residential buyer <em>before showing a property</em>, or <em>before presenting an offer</em> if there was no showing.</li>
+  <li><strong>Two kinds of agreement:</strong> a full representation agreement, or a <strong>showing-only</strong> (non-representation) agreement. A showing-only agreement must be <strong>non-exclusive</strong> and last <strong>no more than 14 days</strong>. If the buyer then wants more services, a separate representation agreement is needed.</li>
+  <li><strong>IABS notice:</strong> the Information About Brokerage Services notice must be provided <em>before the showing</em>.</li>
+  <li><strong>Contracts:</strong> forms are promulgated by TREC, so they're consistent statewide. Most contracts include an <strong>option period</strong>, bought with an option fee, during which the buyer can terminate.</li>
+  <li><strong>Closing:</strong> handled by a title company. A broker can act as an intermediary.</li>
+</ul>
+<div class="callout good"><strong>For MaxHome configs:</strong> require the buyer agreement and the IABS notice early in a buyer-side deal, <em>before any showing activity</em>.</div>`,
+        },
+        {
+          id: "states-nc",
+          title: "North Carolina",
+          body: `
+<ul>
+  <li><strong>Closing:</strong> attorneys conduct closings.</li>
+  <li><strong>Buyer agreement:</strong> commission rules require buyer agency agreements to be in writing <em>no later than offer submission</em>. The NAR/MLS rule requires one <em>before touring</em>, so most brokerages now get it before the first showing.</li>
+  <li><strong>Disclosure:</strong> brokers must review the <strong>Working With Real Estate Agents</strong> disclosure with consumers at first substantial contact. Dual agency is allowed with consent.</li>
+  <li><strong>Due diligence:</strong> the standard contract includes a due diligence period, during which the buyer can terminate <em>for any reason</em>. The <strong>due diligence fee goes directly to the seller</strong> and is generally non-refundable unless the seller breaches.</li>
+  <li><strong>Earnest money</strong> is separate from the due diligence fee.</li>
+  <li><strong>Seller disclosures:</strong> the state property disclosure statement, plus the mineral and oil and gas rights disclosure.</li>
+</ul>
+<div class="callout good"><strong>For MaxHome configs:</strong> track due diligence fee delivery and the due diligence end date as <em>separate milestones</em> from earnest money.</div>`,
+        },
+        {
+          id: "states-ma",
+          title: "Massachusetts",
+          body: `
+<ul>
+  <li><strong>Closing:</strong> handled by attorneys. Courts treat conducting a closing as the practice of law.</li>
+  <li><strong>Agency:</strong> a mandatory relationship disclosure is required at the first personal meeting.</li>
+  <li><strong>Seller disclosure:</strong> there is <strong>no required general form</strong>, though sellers must answer questions honestly and many brokerages use their own form.</li>
+  <li><strong>Lead paint:</strong> for homes built before 1978, the <strong>Property Transfer Lead Paint Notification</strong> must be given <em>before the Purchase and Sale Agreement is signed</em>.</li>
+  <li><strong>Septic:</strong> properties with septic systems involve <strong>Title 5</strong> inspection requirements.</li>
+  <li><strong>Two-step sale:</strong> first a binding <strong>Offer to Purchase</strong>, then a <strong>Purchase and Sale Agreement (P&amp;S)</strong> that attorneys usually revise.</li>
+</ul>
+<div class="callout good"><strong>For MaxHome configs:</strong> treat the accepted offer and the signed P&amp;S as <em>separate milestones</em>, and capture attorney contacts on both sides.</div>`,
+        },
+        {
+          id: "states-fl",
+          title: "Florida",
+          body: `
+<ul>
+  <li><strong>Agency:</strong> Florida presumes a <strong>transaction broker</strong> relationship unless a single agent relationship is agreed in writing.</li>
+  <li><strong>Closing:</strong> handled by a title company or an attorney.</li>
+  <li><strong>Seller disclosure:</strong> there's no general statutory form, but Florida case law requires sellers to disclose <strong>known defects that materially affect value</strong> and aren't readily observable.</li>
+  <li><strong>Flood disclosure:</strong> sellers must provide it <em>at or before contract execution</em> (Florida Statutes 689.302). A 2025 law, effective <strong>October 1, 2025</strong>, expanded it to cover <strong>any known flood damage and any repair assistance received</strong>, not only insurance claims or federal aid.</li>
+  <li><strong>Buyer agreement:</strong> follows the NAR/MLS rule. Confirm any state-specific requirement.</li>
+</ul>
+<div class="callout good"><strong>For MaxHome configs:</strong> require the flood disclosure before or with the executed contract on residential deals.</div>`,
+        },
+        {
+          id: "states-oh",
+          title: "Ohio",
+          body: `
+<ul>
+  <li><strong>Buyer agreement law:</strong> Ohio requires a written buyer agency agreement <em>before touring or making an offer</em> on residential property. It must include:
+    <ul><li>an expiration date</li><li>fair housing language</li><li>exclusivity terms</li><li>compensation terms, with a statement that commissions are negotiable</li></ul></li>
+  <li><strong>Agency documents:</strong> agents must provide the <strong>Consumer Guide to Agency Relationships</strong> and an <strong>Agency Disclosure Statement</strong>. Dual agency is permitted with written consent.</li>
+  <li><strong>Seller disclosure:</strong> most sellers of residential property must complete the state <strong>Residential Property Disclosure Form</strong>.</li>
+  <li><strong>Wholesaler law:</strong> since <strong>March 2, 2026</strong>, wholesalers acquiring an interest in residential property must give the owner a separate written disclosure <em>before contracting</em>.</li>
+  <li><strong>Closing:</strong> handled by a title or escrow company.</li>
+</ul>
+<div class="callout good"><strong>For MaxHome configs:</strong> the Agency Disclosure Statement and the Residential Property Disclosure Form are standard required documents.</div>`,
+        },
+      ],
+      quiz: {
+        id: "quiz-states",
+        title: "Starter States",
+        questions: [
+          { id: "s1", source: "Onboarding Quiz Q7",
+            prompt: "In which of these states are closings handled by attorneys?",
+            options: ["Texas", "Ohio", "Massachusetts", "Florida"],
+            answer: 2, explanation: "Massachusetts treats conducting a closing as the practice of law. North Carolina is also an attorney state." },
+          { id: "s2", source: "Onboarding Quiz Q8",
+            prompt: "Under Texas law effective January 1, 2026, when must an agent have a written agreement with a prospective residential buyer?",
+            options: ["Before showing a property, or before presenting an offer if there was no showing", "Before closing", "Within 14 days of the first contact", "Only if the buyer asks for one"],
+            answer: 0, explanation: "Texas SB 1968 requires the agreement before a showing, or before an offer if there was no showing." },
+          { id: "s3", source: "Onboarding Quiz Q9",
+            prompt: "In Texas, a showing-only (non-representation) agreement can last no longer than:",
+            options: ["7 days", "14 days", "30 days", "90 days"],
+            answer: 1, explanation: "Showing-only agreements must be non-exclusive and last no more than 14 days." },
+          { id: "s4", source: "Quarterly Quiz Q7",
+            prompt: "Under Texas law, a showing-only agreement must be:",
+            options: ["Exclusive", "Non-exclusive", "Notarized", "Filed with TREC"],
+            answer: 1, explanation: "Showing-only agreements must be non-exclusive and capped at 14 days." },
+          { id: "s5", source: "Onboarding Quiz Q10",
+            prompt: "In a North Carolina transaction, the due diligence fee is:",
+            options: ["Held in escrow with the earnest money", "Paid directly to the seller and generally non-refundable", "Refunded if the buyer terminates for any reason", "Paid to the buyer's agent"],
+            answer: 1, explanation: "The due diligence fee goes to the seller and is generally kept unless the seller breaches." },
+          { id: "s6", source: "Onboarding Quiz Q11",
+            prompt: "What is the default brokerage relationship in Florida unless another is agreed in writing?",
+            options: ["Dual agent", "Single agent", "Transaction broker", "Subagent"],
+            answer: 2, explanation: "Florida presumes a transaction broker relationship." },
+          { id: "s7", source: "Onboarding Quiz Q12",
+            prompt: "When must a Florida seller provide the flood disclosure?",
+            options: ["At closing", "At or before the time the sales contract is executed", "Within 10 days after contract", "Only if the home is in a flood zone"],
+            answer: 1, explanation: "Florida Statutes 689.302 requires it at or before contract execution." },
+          { id: "s8", source: "Onboarding Quiz Q13",
+            prompt: "For a pre-1978 home in Massachusetts, what must be provided before the Purchase and Sale Agreement is signed?",
+            options: ["A state-mandated general seller disclosure form", "The Property Transfer Lead Paint Notification", "A flood disclosure", "The IABS notice"],
+            answer: 1, explanation: "The notification must be given before the P&S is signed." },
+          { id: "s9", source: "Onboarding Quiz Q14",
+            prompt: "In Ohio, when is a written buyer agency agreement required?",
+            options: ["Before touring or making an offer on residential property", "Only for new construction", "At closing", "It is not required"],
+            answer: 0, explanation: "Ohio law requires the written agreement before touring or making an offer." },
+          { id: "s10", source: "Quarterly Quiz Q9",
+            prompt: "Ohio's wholesaler disclosure law, effective March 2, 2026, requires a disclosure from whom?",
+            options: ["Listing agents to buyers", "Wholesalers acquiring an interest in residential property, to the owner", "Title companies to lenders", "Buyers to sellers"],
+            answer: 1, explanation: "Wholesalers acting as grantees must give the owner a separate written disclosure before contracting." },
+          { id: "s11", source: "New",
+            prompt: "For a Massachusetts customer, how should the accepted offer and the signed Purchase and Sale Agreement be set up in MaxHome?",
+            options: ["As one combined milestone", "As separate milestones", "Only the P&S needs a milestone", "Neither needs a milestone"],
+            answer: 1, explanation: "Massachusetts is a two-step state: a binding Offer to Purchase, then a separate P&S. Treat them as separate milestones." },
+          { id: "s12", source: "Quarterly Quiz Q10",
+            prompt: "A Florida customer asks which disclosure should be required before contract on residential deals in their MaxHome setup. What is the best answer?",
+            options: ["Flood disclosure", "IABS notice", "Title 5 report", "Working With Real Estate Agents disclosure"],
+            answer: 0, explanation: "Florida requires the flood disclosure at or before contract execution. The other three belong to Texas, Massachusetts and North Carolina." },
+        ],
+      },
+    },
+
+    // ===========================================================
+    {
+      id: "q1-2027-update",
+      title: "Quarterly Update: Q1 2027",
+      summary: "What changed from 2024 to 2026. Retaken by the whole team each quarter.",
+      alwaysOpen: false,   // set to true to let existing staff take it without onboarding
+      pages: [
+        {
+          id: "update-recap-national",
+          title: "Recap: national changes, 2024 to 2026",
+          body: `
+<p>This section is refreshed every quarter. Existing staff retake it to stay current, and new hires take it to finish onboarding.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Aug 17, 2024</td><td>NAR practice changes: written buyer agreement before touring; no compensation offers in the MLS</td></tr>
+<tr><td>Mar 25, 2025</td><td>NAR adopts Multiple Listing Options for Sellers</td></tr>
+<tr><td>Sep 30, 2025</td><td>Deadline for MLSs to implement Multiple Listing Options. Each MLS sets its own delay period for delayed marketing exempt listings, and some chose zero days.</td></tr>
+<tr><td>Mar 1, 2026</td><td>FinCEN Residential Real Estate Rule reporting begins (non-financed transfers to entities and trusts)</td></tr>
+<tr><td>Mar 19, 2026</td><td>A federal court in Texas vacates the FinCEN rule</td></tr>
+<tr><td>May 2026</td><td>FinCEN appeals to the Fifth Circuit. No reporting is currently required.</td></tr>
+</tbody></table></div>
+<p><strong>Office exclusive exempt listings</strong> stay off the MLS and are not publicly marketed, at the seller's direction and with a signed seller disclosure.</p>`,
+        },
+        {
+          id: "update-recap-states",
+          title: "Recap: state changes, 2025 to 2026",
+          body: `
+<div class="table-wrap"><table>
+<thead><tr><th>Effective</th><th>State</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Oct 1, 2025</td><td>Florida</td><td>Flood disclosure expanded to any known flood damage and any repair assistance received</td></tr>
+<tr><td>Jan 1, 2026</td><td>Texas</td><td>Written buyer agreement before showing (or before an offer if there was no showing); showing-only agreements must be non-exclusive and last 14 days or less</td></tr>
+<tr><td>Mar 2, 2026</td><td>Ohio</td><td>Wholesalers must give the owner a separate written disclosure before contracting</td></tr>
+</tbody></table></div>
+<div class="callout warn"><strong>Admins:</strong> re-check every item on these two pages the week this quiz goes out, especially the FinCEN appeal.</div>`,
+        },
+      ],
+      quiz: {
+        id: "quiz-q1-2027",
+        title: "Quarterly Update (Q1 2027)",
+        questions: [
+          { id: "u1", source: "Quarterly Quiz Q1",
+            prompt: "What is the status of FinCEN's Residential Real Estate Reporting Rule as of late 2026?",
+            options: ["In effect, with reports due for all cash sales", "Vacated by a federal court in March 2026, with FinCEN's appeal pending", "Permanently repealed by Congress", "Delayed until 2030"],
+            answer: 1, explanation: "A federal court in Texas vacated the rule on March 19, 2026, and FinCEN appealed in May 2026." },
+          { id: "u2", source: "Quarterly Quiz Q2",
+            prompt: "If reinstated, which transfers would the FinCEN rule cover?",
+            options: ["All financed home purchases", "Non-financed transfers of residential property to legal entities or trusts", "Commercial leases over 10 years", "Any sale over $1 million"],
+            answer: 1, explanation: "The rule targets non-financed residential transfers to entities and trusts." },
+          { id: "u3", source: "Quarterly Quiz Q3",
+            prompt: "By what date did NAR require MLSs to implement the Multiple Listing Options for Sellers policy?",
+            options: ["August 17, 2024", "March 25, 2025", "September 30, 2025", "January 1, 2026"],
+            answer: 2, explanation: "The policy took effect March 25, 2025, with implementation required by September 30, 2025." },
+          { id: "u4", source: "Quarterly Quiz Q4",
+            prompt: "Who decides how long a delayed marketing exempt listing can be kept out of IDX and syndication?",
+            options: ["NAR, nationally", "Each local MLS", "The buyer's agent", "The state legislature"],
+            answer: 1, explanation: "Each MLS sets the delay period, including choosing zero days." },
+          { id: "u5", source: "Quarterly Quiz Q5",
+            prompt: "What is an \"office exclusive\" exempt listing?",
+            options: ["A listing shown only to buyers from other brokerages", "A listing not disseminated through the MLS and not publicly marketed, at the seller's direction", "A listing that skips the seller disclosure", "A listing visible only to the listing agent"],
+            answer: 1, explanation: "Office exclusives stay off the MLS and are not publicly marketed, per seller direction and with a signed disclosure." },
+          { id: "u6", source: "Quarterly Quiz Q6",
+            prompt: "When did Texas's written buyer agreement law take effect?",
+            options: ["August 17, 2024", "January 1, 2025", "January 1, 2026", "It has not taken effect"],
+            answer: 2, explanation: "Texas SB 1968 took effect January 1, 2026." },
+          { id: "u7", source: "Quarterly Quiz Q7",
+            prompt: "Under Texas law, a showing-only agreement must be:",
+            options: ["Exclusive", "Non-exclusive", "Notarized", "Filed with TREC"],
+            answer: 1, explanation: "Showing-only agreements must be non-exclusive and capped at 14 days." },
+          { id: "u8", source: "Quarterly Quiz Q8",
+            prompt: "Florida's 2025 change to its flood disclosure requires sellers to disclose:",
+            options: ["Only flood insurance claims", "Any known flooding that damaged the property and any repair assistance received", "Only FEMA assistance", "Nothing new"],
+            answer: 1, explanation: "The 2025 expansion took effect October 1, 2025." },
+          { id: "u9", source: "Quarterly Quiz Q9",
+            prompt: "Ohio's wholesaler disclosure law, effective March 2, 2026, requires a disclosure from whom?",
+            options: ["Listing agents to buyers", "Wholesalers acquiring an interest in residential property, to the owner", "Title companies to lenders", "Buyers to sellers"],
+            answer: 1, explanation: "Wholesalers acting as grantees must give the owner a separate written disclosure before contracting." },
+          { id: "u10", source: "Quarterly Quiz Q10",
+            prompt: "A Florida customer asks which disclosure should be required before contract on residential deals in their MaxHome setup. What is the best answer?",
+            options: ["Flood disclosure", "IABS notice", "Title 5 report", "Working With Real Estate Agents disclosure"],
+            answer: 0, explanation: "Florida requires the flood disclosure at or before contract execution. The other three belong to Texas, Massachusetts and North Carolina." },
+        ],
+      },
+    },
+  ],
+};
+
+</script>
+  <script>
+/* ===== js/data.js ===== */
+// =============================================================
+//  Data layer: one interface, two backends.
+//   - SupabaseBackend: real logins + scores (production)
+//   - DemoBackend: browser-only storage for trying the app out
+// =============================================================
+(function () {
+  const cfg = window.APP_CONFIG;
+
+  // ---------------------------------------------------------------
+  //  Supabase backend
+  // ---------------------------------------------------------------
+  function SupabaseBackend() {
+    // Capture this before the client reads (and clears) the tokens in the URL.
+    const arrivedFromEmailLink = /type=(invite|recovery)/.test(location.hash);
+    const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+      auth: { persistSession: true, detectSessionInUrl: true },
+    });
+
+    async function profileFor(user) {
+      const { data, error } = await sb.from("profiles").select("*").eq("id", user.id).single();
+      if (error) throw error;
+      return { id: user.id, email: user.email, name: data.full_name || user.email, role: data.role };
+    }
+
+    return {
+      mode: "supabase",
+
+      async getUser() {
+        const { data } = await sb.auth.getSession();
+        if (!data.session) return null;
+        return profileFor(data.session.user);
+      },
+
+      async signIn(email, password) {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw new Error(error.message);
+        return profileFor(data.user);
+      },
+
+      async signOut() { await sb.auth.signOut(); },
+
+      async sendPasswordReset(email) {
+        const redirectTo = location.origin + location.pathname;
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) throw new Error(error.message);
+      },
+
+      async setPassword(password) {
+        const { error } = await sb.auth.updateUser({ password });
+        if (error) throw new Error(error.message);
+      },
+
+      // Supabase puts type=invite / type=recovery in the URL when someone
+      // follows an emailed link. We show the "set your password" screen then.
+      needsPasswordSetup() { return arrivedFromEmailLink; },
+
+      async getProgress(userId) {
+        const [views, attempts] = await Promise.all([
+          sb.from("page_views").select("page_id, viewed_at").eq("user_id", userId),
+          sb.from("quiz_attempts").select("*").eq("user_id", userId).order("created_at"),
+        ]);
+        if (views.error) throw views.error;
+        if (attempts.error) throw attempts.error;
+        return {
+          pagesViewed: Object.fromEntries(views.data.map((v) => [v.page_id, v.viewed_at])),
+          attempts: attempts.data.map(normAttempt),
+        };
+      },
+
+      async markPageViewed(userId, pageId) {
+        await sb.from("page_views").upsert(
+          { user_id: userId, page_id: pageId },
+          { onConflict: "user_id,page_id", ignoreDuplicates: true }
+        );
+      },
+
+      async recordAttempt(userId, a) {
+        const { error } = await sb.from("quiz_attempts").insert({
+          user_id: userId, quiz_id: a.quizId, score: a.score, total: a.total,
+          percent: a.percent, passed: a.passed, answers: a.answers,
+        });
+        if (error) throw new Error(error.message);
+      },
+
+      // ---- admin ----
+      async listLearners() {
+        const { data, error } = await sb.from("profiles").select("*").order("created_at");
+        if (error) throw error;
+        return data.map((p) => ({ id: p.id, email: p.email, name: p.full_name || p.email, role: p.role, createdAt: p.created_at }));
+      },
+
+      async getAllProgress() {
+        const [views, attempts] = await Promise.all([
+          sb.from("page_views").select("user_id, page_id, viewed_at"),
+          sb.from("quiz_attempts").select("*").order("created_at"),
+        ]);
+        if (views.error) throw views.error;
+        if (attempts.error) throw attempts.error;
+        return { views: views.data, attempts: attempts.data.map(normAttempt) };
+      },
+
+      // ---- edited lessons & quizzes (one row, id = 1) ----
+      async getContent() {
+        const { data, error } = await sb.from("training_content").select("data").eq("id", 1).maybeSingle();
+        if (error) { console.warn("Could not load edited content:", error.message); return null; }
+        return data ? data.data : null;
+      },
+      async saveContent(content) {
+        const { data: s } = await sb.auth.getSession();
+        const { error } = await sb.from("training_content").upsert({
+          id: 1, data: content, updated_at: new Date().toISOString(), updated_by: s.session && s.session.user.id,
+        });
+        if (error) throw new Error(error.message);
+      },
+      async resetContent() {
+        const { error } = await sb.from("training_content").delete().eq("id", 1);
+        if (error) throw new Error(error.message);
+      },
+
+      async inviteUser(email, name, role) {
+        const { data, error } = await sb.functions.invoke("invite-user", {
+          body: { email, full_name: name, role, redirectTo: location.origin + location.pathname },
+        });
+        if (error) throw new Error(error.message);
+        if (data && data.error) throw new Error(data.error);
+        return "An invitation email was sent to " + email + ".";
+      },
+    };
+  }
+
+  function normAttempt(r) {
+    return {
+      userId: r.user_id, quizId: r.quiz_id, score: r.score, total: r.total,
+      percent: Number(r.percent), passed: r.passed, answers: r.answers, at: r.created_at,
+    };
+  }
+
+  // ---------------------------------------------------------------
+  //  Demo backend (localStorage). NOT secure — for trying the app only.
+  // ---------------------------------------------------------------
+  function DemoBackend() {
+    const KEY = "re-training-demo-v1";
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { /* storage unavailable */ }
+      return {
+        users: [
+          { id: "u-admin", email: "admin@demo.com", password: "demo1234", name: "Demo Admin", role: "admin", createdAt: new Date().toISOString() },
+          { id: "u-cand", email: "newhire@demo.com", password: "demo1234", name: "Demo New Hire", role: "candidate", createdAt: new Date().toISOString() },
+        ],
+        views: [], attempts: [], session: null,
+      };
+    }
+    let db = load();
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
+    const pub = (u) => u && { id: u.id, email: u.email, name: u.name, role: u.role };
+
+    return {
+      mode: "demo",
+      async getUser() { return pub(db.users.find((u) => u.id === db.session)); },
+      async signIn(email, password) {
+        const u = db.users.find((x) => x.email.toLowerCase() === email.trim().toLowerCase());
+        if (!u || u.password !== password) throw new Error("Invalid email or password.");
+        db.session = u.id; save(); return pub(u);
+      },
+      async signOut() { db.session = null; save(); },
+      async sendPasswordReset() { throw new Error("Password reset emails need the Supabase backend. In demo mode, use the sample accounts."); },
+      async setPassword() {},
+      needsPasswordSetup() { return false; },
+
+      async getProgress(userId) {
+        return {
+          pagesViewed: Object.fromEntries(db.views.filter((v) => v.user_id === userId).map((v) => [v.page_id, v.viewed_at])),
+          attempts: db.attempts.filter((a) => a.userId === userId),
+        };
+      },
+      async markPageViewed(userId, pageId) {
+        if (!db.views.some((v) => v.user_id === userId && v.page_id === pageId)) {
+          db.views.push({ user_id: userId, page_id: pageId, viewed_at: new Date().toISOString() }); save();
+        }
+      },
+      async recordAttempt(userId, a) { db.attempts.push({ ...a, userId, at: new Date().toISOString() }); save(); },
+
+      async getContent() { return db.content || null; },
+      async saveContent(content) { db.content = JSON.parse(JSON.stringify(content)); save(); },
+      async resetContent() { delete db.content; save(); },
+
+      async listLearners() { return db.users.map((u) => ({ ...pub(u), createdAt: u.createdAt })); },
+      async getAllProgress() { return { views: db.views, attempts: db.attempts }; },
+      async inviteUser(email, name, role) {
+        if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) throw new Error("That email already has an account.");
+        db.users.push({ id: "u-" + Date.now(), email, password: "welcome123", name: name || email, role: role || "candidate", createdAt: new Date().toISOString() });
+        save();
+        return "Demo account created. They can sign in with password: welcome123";
+      },
+    };
+  }
+
+  window.DataBackend = cfg.supabaseUrl && cfg.supabaseAnonKey ? SupabaseBackend() : DemoBackend();
+})();
+
+</script>
+  <script>
+/* ===== js/editor.js ===== */
+// =============================================================
+//  Admin: Lessons & quizzes editor
+//  Edits a working copy ("draft") of the training content.
+//  Nothing changes for learners until the admin clicks "Save changes".
+// =============================================================
+(function () {
+  let draft = null;      // working copy being edited
+  let dirty = false;     // unsaved changes?
+  let ctx = null;        // { content, original, db, esc, go, cfg, tabs, onSaved, sectionId }
+  let $root = null;
+  const pendingDelete = new Set(); // two-click delete confirmations
+
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const newId = (prefix) => `${prefix}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const esc = (s) => ctx.esc(s);
+
+  function render(container, context) {
+    ctx = context;
+    $root = container;
+    if (!draft || !dirty) draft = clone(ctx.content);
+    $root.className = "container editor";
+    if (ctx.sectionId) {
+      const s = draft.sections.find((x) => x.id === ctx.sectionId);
+      if (!s) return ctx.go("#/admin/content");
+      renderSection(s);
+    } else {
+      renderOverview();
+    }
+  }
+
+  function markDirty() {
+    dirty = true;
+    const bar = document.getElementById("save-state");
+    if (bar) bar.innerHTML = stateLabel();
+    document.querySelectorAll("[data-needs-dirty]").forEach((b) => (b.disabled = false));
+  }
+  const stateLabel = () => (dirty ? `<span class="badge accent">Unsaved changes</span>` : `<span class="badge good">All changes saved</span>`);
+
+  // Keep scroll position when re-rendering after add / move / delete
+  function rerender() {
+    const y = window.scrollY;
+    render($root, ctx);
+    window.scrollTo(0, y);
+  }
+
+  function saveBar() {
+    return `
+      <div class="save-bar">
+        <div id="save-state">${stateLabel()}</div>
+        <div id="save-msg" class="small"></div>
+        <div class="row">
+          <button class="btn secondary" id="discard" data-needs-dirty ${dirty ? "" : "disabled"}>Discard changes</button>
+          <button class="btn" id="save" data-needs-dirty ${dirty ? "" : "disabled"}>Save changes</button>
+        </div>
+      </div>`;
+  }
+
+  function bindSaveBar() {
+    document.getElementById("save").onclick = save;
+    document.getElementById("discard").onclick = () => {
+      if (!confirmTwice("discard", document.getElementById("discard"), "Click again to discard")) return;
+      draft = clone(ctx.content); dirty = false; rerender();
+    };
+  }
+
+  // Two-click confirm without browser pop-ups
+  function confirmTwice(key, btn, label) {
+    if (pendingDelete.has(key)) { pendingDelete.delete(key); return true; }
+    pendingDelete.add(key);
+    const old = btn.textContent;
+    btn.textContent = label;
+    btn.classList.add("danger");
+    setTimeout(() => { if (pendingDelete.has(key)) { pendingDelete.delete(key); btn.textContent = old; btn.classList.remove("danger"); } }, 4000);
+    return false;
+  }
+
+  function validate() {
+    const errs = [];
+    if (!draft.sections.length) errs.push("There must be at least one section.");
+    draft.sections.forEach((s, i) => {
+      const where = `Section ${i + 1}`;
+      if (!s.title.trim()) errs.push(`${where} needs a title.`);
+      if (!s.pages.length) errs.push(`${where} needs at least one lesson page.`);
+      s.pages.forEach((p, k) => { if (!p.title.trim()) errs.push(`${where}, page ${k + 1} needs a title.`); });
+      if (!s.quiz.questions.length) errs.push(`${where}: Quiz ${i + 1} needs at least one question.`);
+      s.quiz.questions.forEach((q, k) => {
+        const w = `${where}, Quiz ${i + 1} question ${k + 1}`;
+        if (!q.prompt.trim()) errs.push(`${w} has no question text.`);
+        if (q.options.filter((o) => o.trim()).length < 2) errs.push(`${w} needs at least two answer choices.`);
+        if (q.options.some((o) => !o.trim())) errs.push(`${w} has an empty answer choice. Fill it in or remove it.`);
+        if (q.answer < 0 || q.answer >= q.options.length) errs.push(`${w} needs a correct answer selected.`);
+      });
+    });
+    return errs;
+  }
+
+  async function save() {
+    const msg = document.getElementById("save-msg");
+    const errs = validate();
+    if (errs.length) {
+      msg.innerHTML = `<div class="error">Can't save yet:<ul style="margin:6px 0 0;padding-left:18px">${errs.slice(0, 8).map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>`;
+      return;
+    }
+    const btn = document.getElementById("save"); btn.disabled = true;
+    msg.textContent = "Saving…";
+    try {
+      draft.lastEdited = new Date().toISOString();
+      await ctx.db.saveContent(draft);
+      ctx.onSaved(draft);
+      ctx.content = clone(draft);
+      dirty = false;
+      rerender();
+      document.getElementById("save-msg").innerHTML = `<span class="notice" style="padding:4px 10px">Saved. New hires will see these changes the next time they sign in.</span>`;
+    } catch (ex) {
+      btn.disabled = false;
+      msg.innerHTML = `<div class="error">Couldn't save: ${esc(ex.message)}</div>`;
+    }
+  }
+
+  // =============================================================
+  //  OVERVIEW: list of sections
+  // =============================================================
+  function renderOverview() {
+    const s = draft.sections;
+    const reviewCount = s.reduce((n, x) => n + x.quiz.questions.filter(needsReview).length, 0);
+    $root.innerHTML = `
+      ${ctx.tabs}
+      <div class="spread" style="margin-bottom:14px">
+        <div><h1>Lessons &amp; quizzes</h1>
+          <div class="muted">Edit what new hires read and the questions they answer. Changes go live when you click <strong>Save changes</strong>.</div></div>
+      </div>
+      ${ctx.db.mode === "demo" ? `<div class="callout warn" style="margin-top:0"><strong>Demo mode:</strong> edits are saved in this browser only. Connect Supabase so every new hire sees them.</div>` : ""}
+      ${reviewCount ? `<div class="callout" style="margin-top:0">${reviewCount} question${reviewCount > 1 ? "s are" : " is"} marked <span class="badge accent">Needs review</span>. They were written for this app from the State Differences module. Open a section to check them and mark them reviewed.</div>` : ""}
+      ${s.map((sec, i) => `
+        <div class="card section-card">
+          <div class="section-num">${i + 1}</div>
+          <div>
+            <h2 style="margin-bottom:2px">Section ${i + 1}: ${esc(sec.title || "(untitled)")}</h2>
+            <div class="muted small">${esc(sec.summary || "")}</div>
+            <div class="small muted" style="margin-top:6px">${sec.pages.length} page${sec.pages.length === 1 ? "" : "s"} · Quiz ${i + 1}: ${sec.quiz.questions.length} question${sec.quiz.questions.length === 1 ? "" : "s"}
+              ${sec.quiz.questions.some(needsReview) ? ` · <span class="badge accent">${sec.quiz.questions.filter(needsReview).length} need review</span>` : ""}</div>
+          </div>
+          <div class="row">
+            <button class="btn small secondary" data-act="up" data-i="${i}" ${i === 0 ? "disabled" : ""} title="Move up">↑</button>
+            <button class="btn small secondary" data-act="down" data-i="${i}" ${i === s.length - 1 ? "disabled" : ""} title="Move down">↓</button>
+            <button class="btn small secondary" data-act="del" data-i="${i}">Delete</button>
+            <a class="btn small" href="#/admin/content/${encodeURIComponent(sec.id)}">Edit</a>
+          </div>
+        </div>`).join("")}
+      <button class="btn secondary" id="add-section">+ Add section</button>
+
+      <div class="card" style="margin-top:22px">
+        <h2>Backup and restore</h2>
+        <p class="muted small" style="margin-top:0">Download a copy of the current lessons and quizzes as <code>training.js</code>. You can keep it as a backup, or a developer can replace <code>content/training.js</code> in the repo with it.</p>
+        <div class="row">
+          <button class="btn secondary" id="download">Download content file</button>
+          <button class="btn secondary" id="restore">Restore original content</button>
+        </div>
+        <div id="restore-msg" class="small" style="margin-top:8px"></div>
+      </div>
+      ${saveBar()}`;
+
+    $root.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
+      const i = Number(b.dataset.i);
+      if (b.dataset.act === "up") [s[i - 1], s[i]] = [s[i], s[i - 1]];
+      if (b.dataset.act === "down") [s[i + 1], s[i]] = [s[i], s[i + 1]];
+      if (b.dataset.act === "del") {
+        if (!confirmTwice("sec-" + s[i].id, b, "Click again to delete")) return;
+        s.splice(i, 1);
+      }
+      markDirty(); rerender();
+    }));
+    document.getElementById("add-section").onclick = () => {
+      const sec = {
+        id: newId("section"), title: "New section", summary: "",
+        pages: [{ id: newId("page"), title: "New page", body: "<p>Write the lesson here.</p>" }],
+        quiz: { id: newId("quiz"), title: "New quiz", questions: [blankQuestion()] },
+      };
+      s.push(sec); markDirty();
+      ctx.go(`#/admin/content/${encodeURIComponent(sec.id)}`);
+    };
+    document.getElementById("download").onclick = downloadContent;
+    document.getElementById("restore").onclick = async (e) => {
+      if (!confirmTwice("restore", e.target, "Click again: replaces ALL edits")) return;
+      const out = document.getElementById("restore-msg");
+      try {
+        await ctx.db.resetContent();
+        const orig = clone(ctx.original);
+        ctx.onSaved(orig); ctx.content = orig; draft = clone(orig); dirty = false; rerender();
+        document.getElementById("restore-msg").innerHTML = `<span class="notice" style="padding:4px 10px">Original content restored.</span>`;
+      } catch (ex) { out.innerHTML = `<span class="error">${esc(ex.message)}</span>`; }
+    };
+    bindSaveBar();
+  }
+
+  function downloadContent() {
+    const text = `// Training content exported from the Admin page on ${new Date().toLocaleString()}.\n` +
+      `// To make this the default content, replace content/training.js in the repo with this file.\n` +
+      `window.TRAINING_CONTENT = ${JSON.stringify(dirty ? draft : ctx.content, null, 2)};\n`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+    a.download = "training.js";
+    a.click();
+  }
+
+  // =============================================================
+  //  SECTION EDITOR
+  // =============================================================
+  const needsReview = (q) => /^New/.test(q.source || "");
+  const blankQuestion = () => ({ id: newId("q"), source: "Admin", prompt: "", options: ["", "", "", ""], answer: 0, explanation: "" });
+
+  function renderSection(sec) {
+    const i = draft.sections.indexOf(sec);
+    $root.innerHTML = `
+      ${ctx.tabs}
+      <div class="crumbs"><a href="#/admin/content">Lessons &amp; quizzes</a> › Section ${i + 1}</div>
+      <div class="card">
+        <h1 style="font-size:26px">Section ${i + 1}</h1>
+        <label for="sec-title">Section title</label>
+        <input id="sec-title" value="${esc(sec.title)}" />
+        <label for="sec-summary">Short description (shown on the new hire's dashboard)</label>
+        <input id="sec-summary" value="${esc(sec.summary || "")}" />
+        <label class="check"><input type="checkbox" id="sec-open" ${sec.alwaysOpen ? "checked" : ""} /> Always open: new hires can start this section without passing the previous quiz</label>
+      </div>
+
+      <div class="spread"><h2>Lesson pages</h2><span class="muted small">${sec.pages.length} page${sec.pages.length === 1 ? "" : "s"}</span></div>
+      ${sec.pages.map((p, k) => pageCard(p, k, sec.pages.length)).join("")}
+      <button class="btn secondary" id="add-page">+ Add page</button>
+
+      <div class="spread" style="margin-top:30px"><h2>Quiz ${i + 1}</h2><span class="muted small">${sec.quiz.questions.length} question${sec.quiz.questions.length === 1 ? "" : "s"} · pass mark ${ctx.cfg.passingPercent}% (${Math.ceil((ctx.cfg.passingPercent / 100) * Math.max(1, sec.quiz.questions.length))} correct)</span></div>
+      <div class="card">
+        <label for="quiz-title" style="margin-top:0">Quiz title</label>
+        <input id="quiz-title" value="${esc(sec.quiz.title)}" />
+      </div>
+      ${sec.quiz.questions.map((q, k) => questionCard(q, k, sec.quiz.questions.length)).join("")}
+      <button class="btn secondary" id="add-q">+ Add question</button>
+      ${saveBar()}`;
+
+    // section fields
+    bindInput("sec-title", (v) => (sec.title = v));
+    bindInput("sec-summary", (v) => (sec.summary = v));
+    bindInput("quiz-title", (v) => (sec.quiz.title = v));
+    document.getElementById("sec-open").onchange = (e) => { sec.alwaysOpen = e.target.checked; markDirty(); };
+
+    // pages
+    sec.pages.forEach((p, k) => {
+      bindInput(`p-title-${k}`, (v) => (p.title = v));
+      const ed = document.getElementById(`p-body-${k}`);
+      const raw = document.getElementById(`p-raw-${k}`);
+      ed.addEventListener("input", () => { p.body = ed.innerHTML; raw.value = p.body; markDirty(); });
+      ed.addEventListener("paste", (e) => {   // paste as plain text, so styles from Word/Docs don't come along
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+        document.execCommand("insertText", false, text);
+      });
+      raw.addEventListener("input", () => { p.body = raw.value; ed.innerHTML = p.body; markDirty(); });
+      document.querySelectorAll(`[data-tool][data-k="${k}"]`).forEach((b) => (b.onmousedown = (e) => {
+        e.preventDefault();       // keep the text selection
+        ed.focus();
+        runTool(b.dataset.tool, ed);
+        p.body = ed.innerHTML; raw.value = p.body; markDirty();
+      }));
+      document.getElementById(`p-html-${k}`).onclick = () => {
+        const showRaw = raw.hidden;
+        raw.hidden = !showRaw; ed.hidden = showRaw;
+        document.getElementById(`p-html-${k}`).textContent = showRaw ? "Back to editor" : "Edit HTML";
+      };
+    });
+    bindListActions("page", sec.pages, (k, b) => confirmTwice("page-" + sec.pages[k].id, b, "Click again to delete"));
+    document.getElementById("add-page").onclick = () => {
+      sec.pages.push({ id: newId("page"), title: "New page", body: "<p>Write the lesson here.</p>" });
+      markDirty(); rerender();
+    };
+
+    // questions
+    sec.quiz.questions.forEach((q, k) => {
+      bindInput(`q-prompt-${k}`, (v) => (q.prompt = v));
+      bindInput(`q-expl-${k}`, (v) => (q.explanation = v));
+      q.options.forEach((_, j) => {
+        bindInput(`q-${k}-opt-${j}`, (v) => (q.options[j] = v));
+        document.getElementById(`q-${k}-ans-${j}`).onchange = () => { q.answer = j; markDirty(); rerender(); };
+        const rm = document.getElementById(`q-${k}-rm-${j}`);
+        if (rm) rm.onclick = () => {
+          q.options.splice(j, 1);
+          if (q.answer === j) q.answer = 0; else if (q.answer > j) q.answer--;
+          markDirty(); rerender();
+        };
+      });
+      const addOpt = document.getElementById(`q-${k}-addopt`);
+      if (addOpt) addOpt.onclick = () => { q.options.push(""); markDirty(); rerender(); };
+      const rev = document.getElementById(`q-${k}-reviewed`);
+      if (rev) rev.onclick = () => { q.source = "Reviewed"; markDirty(); rerender(); };
+    });
+    bindListActions("q", sec.quiz.questions, (k, b) => confirmTwice("q-" + sec.quiz.questions[k].id, b, "Click again to delete"));
+    document.getElementById("add-q").onclick = () => { sec.quiz.questions.push(blankQuestion()); markDirty(); rerender(); };
+
+    bindSaveBar();
+  }
+
+  function bindInput(id, set) {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => { set(el.value); markDirty(); });
+  }
+
+  function bindListActions(kind, list, confirmDelete) {
+    $root.querySelectorAll(`[data-${kind}-act]`).forEach((b) => (b.onclick = () => {
+      const k = Number(b.dataset.k);
+      const act = b.dataset[kind === "page" ? "pageAct" : "qAct"];
+      if (act === "up") [list[k - 1], list[k]] = [list[k], list[k - 1]];
+      if (act === "down") [list[k + 1], list[k]] = [list[k], list[k + 1]];
+      if (act === "del") {
+        if (list.length === 1) { b.textContent = "Keep at least one"; return; }
+        if (!confirmDelete(k, b)) return;
+        list.splice(k, 1);
+      }
+      markDirty(); rerender();
+    }));
+  }
+
+  function pageCard(p, k, n) {
+    const tools = [
+      ["bold", "<b>B</b>", "Bold"], ["italic", "<i>I</i>", "Italic"],
+      ["h3", "Heading", "Sub-heading"], ["p", "Text", "Normal text"],
+      ["ul", "• List", "Bulleted list"], ["ol", "1. List", "Numbered list"],
+      ["callout", "Note box", "Blue note box"], ["warn", "Warning box", "Amber warning box"], ["tip", "Tip box", "Green tip box"],
+      ["link", "Link", "Add a link"], ["clear", "Clear format", "Remove formatting"],
+    ];
+    return `
+      <div class="card page-card">
+        <div class="spread">
+          <strong>Page ${k + 1}</strong>
+          <div class="row">
+            <button class="btn small secondary" data-page-act="up" data-k="${k}" ${k === 0 ? "disabled" : ""} title="Move up">↑</button>
+            <button class="btn small secondary" data-page-act="down" data-k="${k}" ${k === n - 1 ? "disabled" : ""} title="Move down">↓</button>
+            <button class="btn small secondary" data-page-act="del" data-k="${k}">Delete page</button>
+          </div>
+        </div>
+        <label for="p-title-${k}">Page title</label>
+        <input id="p-title-${k}" value="${esc(p.title)}" />
+        <label>Page content</label>
+        <div class="toolbar">
+          ${tools.map(([t, l, title]) => `<button type="button" class="tool" data-tool="${t}" data-k="${k}" title="${title}">${l}</button>`).join("")}
+          <span style="flex:1"></span>
+          <button type="button" class="tool" id="p-html-${k}">Edit HTML</button>
+        </div>
+        <div class="rich lesson-body" id="p-body-${k}" contenteditable="true">${p.body}</div>
+        <textarea class="raw" id="p-raw-${k}" hidden spellcheck="false">${esc(p.body)}</textarea>
+      </div>`;
+  }
+
+  function runTool(tool, ed) {
+    const sel = window.getSelection();
+    const text = sel && sel.toString() ? esc(sel.toString()) : "Type here";
+    switch (tool) {
+      case "bold": return document.execCommand("bold");
+      case "italic": return document.execCommand("italic");
+      case "h3": return document.execCommand("formatBlock", false, "h3");
+      case "p": return document.execCommand("formatBlock", false, "p");
+      case "ul": return document.execCommand("insertUnorderedList");
+      case "ol": return document.execCommand("insertOrderedList");
+      case "clear": document.execCommand("removeFormat"); return document.execCommand("formatBlock", false, "p");
+      case "callout": return document.execCommand("insertHTML", false, `<div class="callout">${text}</div><p></p>`);
+      case "warn": return document.execCommand("insertHTML", false, `<div class="callout warn">${text}</div><p></p>`);
+      case "tip": return document.execCommand("insertHTML", false, `<div class="callout good">${text}</div><p></p>`);
+      case "link": {
+        const url = window.prompt("Link address (starting with https://)");
+        if (url && /^https?:\/\//i.test(url)) {
+          if (sel && sel.toString()) document.execCommand("createLink", false, url);
+          else document.execCommand("insertHTML", false, `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>`);
+          ed.querySelectorAll("a").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+        }
+      }
+    }
+  }
+
+  function questionCard(q, k, n) {
+    const canRemove = q.options.length > 2;
+    return `
+      <div class="card q-card">
+        <div class="spread">
+          <div class="row"><strong>Question ${k + 1}</strong>
+            ${needsReview(q) ? `<span class="badge accent">Needs review</span><button class="btn small secondary" id="q-${k}-reviewed">Mark as reviewed</button>` : ""}</div>
+          <div class="row">
+            <button class="btn small secondary" data-q-act="up" data-k="${k}" ${k === 0 ? "disabled" : ""} title="Move up">↑</button>
+            <button class="btn small secondary" data-q-act="down" data-k="${k}" ${k === n - 1 ? "disabled" : ""} title="Move down">↓</button>
+            <button class="btn small secondary" data-q-act="del" data-k="${k}">Delete question</button>
+          </div>
+        </div>
+        <label for="q-prompt-${k}">Question</label>
+        <textarea id="q-prompt-${k}" rows="2">${esc(q.prompt)}</textarea>
+        <label>Answer choices <span class="muted small" style="font-weight:400">(select the correct one)</span></label>
+        ${q.options.map((o, j) => `
+          <div class="opt-row ${q.answer === j ? "is-answer" : ""}">
+            <input type="radio" name="ans-${k}" id="q-${k}-ans-${j}" ${q.answer === j ? "checked" : ""} title="Correct answer" />
+            <span class="opt-letter">${String.fromCharCode(65 + j)}</span>
+            <input id="q-${k}-opt-${j}" value="${esc(o)}" placeholder="Answer choice" />
+            ${canRemove ? `<button type="button" class="btn small secondary" id="q-${k}-rm-${j}" title="Remove this choice">✕</button>` : ""}
+          </div>`).join("")}
+        ${q.options.length < 6 ? `<button type="button" class="linklike small" id="q-${k}-addopt">+ Add answer choice</button>` : ""}
+        <label for="q-expl-${k}">Explanation <span class="muted small" style="font-weight:400">(shown after the new hire passes)</span></label>
+        <textarea id="q-expl-${k}" rows="2">${esc(q.explanation || "")}</textarea>
+      </div>`;
+  }
+
+  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  window.ContentEditor = { render, hasUnsaved: () => dirty };
+})();
+
+</script>
+  <script>
+/* ===== js/app.js ===== */
+// =============================================================
+//  App: routing, learner views, quiz engine, admin dashboard
+// =============================================================
+(function () {
+  const cfg = window.APP_CONFIG;
+  const ORIGINAL_CONTENT = JSON.parse(JSON.stringify(window.TRAINING_CONTENT));
+  let content = window.TRAINING_CONTENT;
+  let contentLoadedFor = null; // user id whose session loaded edited content
+  const db = window.DataBackend;
+  const $app = document.getElementById("app");
+
+  let user = null;      // { id, email, name, role }
+  let progress = null;  // { pagesViewed: {pageId: ts}, attempts: [...] }
+
+  // ---------- helpers ----------
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let sections = content.sections;
+  function setContent(c) { content = c; sections = c.sections; window.TRAINING_CONTENT = c; }
+  const quizNumber = (i) => i + 1;
+  const totalPages = () => sections.reduce((n, s) => n + s.pages.length, 0);
+  const isAdmin = () => user && user.role === "admin";
+  const seenCount = (viewed) => sections.reduce((n, s) => n + pagesSeen(s, viewed), 0);
+  const fmtDate = (d) => (d ? new Date(d).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "—");
+  const fmtDay = (d) => (d ? new Date(d).toLocaleDateString(undefined, { dateStyle: "medium" }) : "—");
+  const go = (hash) => { location.hash = hash; };
+
+  function applyBranding() {
+    const r = document.documentElement.style;
+    r.setProperty("--primary", cfg.colors.primary);
+    r.setProperty("--primary-dark", cfg.colors.primaryDark);
+    r.setProperty("--accent", cfg.colors.accent);
+    document.title = `${cfg.companyName} · ${cfg.appName}`;
+    const logo = document.getElementById("brand-logo");
+    logo.src = cfg.logo;
+    logo.alt = cfg.companyName;
+    const name = document.getElementById("brand-name");
+    name.textContent = cfg.companyName;
+    name.hidden = !!cfg.logoIncludesName;
+    document.getElementById("brand-sub").textContent = cfg.appName;
+    document.querySelector('link[rel="icon"]').href = cfg.favicon || cfg.logo;
+    document.getElementById("demo-banner").hidden = db.mode !== "demo";
+  }
+
+  // ---------- progress logic ----------
+  function attemptsFor(quizId, attempts = progress.attempts) { return attempts.filter((a) => a.quizId === quizId); }
+  function bestFor(quizId, attempts) {
+    const list = attemptsFor(quizId, attempts);
+    return list.length ? Math.max(...list.map((a) => a.percent)) : null;
+  }
+  function passed(section, attempts = progress.attempts) { return attemptsFor(section.quiz.id, attempts).some((a) => a.passed); }
+  function unlocked(i) { return isAdmin() || i === 0 || sections[i].alwaysOpen || passed(sections[i - 1]); }
+  function pagesSeen(section, viewed = progress.pagesViewed) { return section.pages.filter((p) => viewed[p.id]).length; }
+  function quizReady(section) { return isAdmin() || !cfg.requireAllPagesBeforeQuiz || pagesSeen(section) === section.pages.length; }
+
+  // ---------- top nav ----------
+  function renderNav() {
+    const bar = document.getElementById("topbar");
+    if (!user) { bar.hidden = true; return; }
+    bar.hidden = false;
+    const adminLinks = user.role === "admin" ? `<a href="#/admin">Admin</a>` : "";
+    document.getElementById("topnav").innerHTML = `
+      <a href="#/">My training</a>${adminLinks}
+      <span class="who">${esc(user.name)}</span>
+      <button class="linklike" id="signout">Sign out</button>`;
+    document.getElementById("signout").onclick = async () => { await db.signOut(); user = null; go("#/"); route(); };
+  }
+
+  // =============================================================
+  //  LOGIN / PASSWORD
+  // =============================================================
+  function renderLogin(msg) {
+    document.getElementById("topbar").hidden = true;
+    $app.className = "";
+    $app.innerHTML = `
+      <div class="login-wrap"><div class="card login-card">
+        <img class="logo" src="${esc(cfg.logo)}" alt="${esc(cfg.companyName)}" />
+        ${cfg.logoIncludesName ? "" : `<h1>${esc(cfg.companyName)}</h1>`}
+        <h1 class="${cfg.logoIncludesName ? "" : "sub-h"}">${esc(cfg.appName)}</h1>
+        <div class="sub">Sign in to continue your training</div>
+        ${msg ? `<div class="notice">${esc(msg)}</div>` : ""}
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+          <div id="login-error"></div>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+        <p class="small" style="text-align:center;margin-top:14px"><button class="linklike" id="forgot">Forgot your password?</button></p>
+        ${db.mode === "demo" ? `<div class="demo-hint"><strong>Demo accounts</strong> (password <code>demo1234</code>):<br>Admin: admin@demo.com<br>New hire: newhire@demo.com</div>` : ""}
+      </div></div>`;
+    const err = document.getElementById("login-error");
+    document.getElementById("login-form").onsubmit = async (e) => {
+      e.preventDefault();
+      err.innerHTML = "";
+      try {
+        user = await db.signIn(document.getElementById("email").value, document.getElementById("password").value);
+        go(user.role === "admin" ? "#/admin" : "#/");
+        await route();
+      } catch (ex) { err.innerHTML = `<div class="error" style="margin-top:12px">${esc(ex.message)}</div>`; }
+    };
+    document.getElementById("forgot").onclick = async () => {
+      const email = document.getElementById("email").value.trim();
+      if (!email) { err.innerHTML = `<div class="error" style="margin-top:12px">Enter your email above first.</div>`; return; }
+      try { await db.sendPasswordReset(email); renderLogin("If that email has an account, a reset link is on its way."); }
+      catch (ex) { err.innerHTML = `<div class="error" style="margin-top:12px">${esc(ex.message)}</div>`; }
+    };
+  }
+
+  function renderSetPassword() {
+    document.getElementById("topbar").hidden = true;
+    $app.innerHTML = `
+      <div class="login-wrap"><div class="card login-card">
+        <img class="logo" src="${esc(cfg.logo)}" alt="" />
+        <h1>Set your password</h1>
+        <div class="sub">Welcome to ${esc(cfg.companyName)} training.</div>
+        <form id="pw-form">
+          <label for="pw1">New password</label>
+          <input id="pw1" type="password" minlength="8" autocomplete="new-password" required />
+          <label for="pw2">Confirm password</label>
+          <input id="pw2" type="password" minlength="8" autocomplete="new-password" required />
+          <div id="pw-error"></div>
+          <button class="btn" type="submit">Save and continue</button>
+        </form>
+      </div></div>`;
+    document.getElementById("pw-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const a = document.getElementById("pw1").value, b = document.getElementById("pw2").value;
+      const out = document.getElementById("pw-error");
+      if (a !== b) { out.innerHTML = `<div class="error" style="margin-top:12px">The passwords don't match.</div>`; return; }
+      try { await db.setPassword(a); go("#/"); await route(true); }
+      catch (ex) { out.innerHTML = `<div class="error" style="margin-top:12px">${esc(ex.message)}</div>`; }
+    };
+  }
+
+  // =============================================================
+  //  LEARNER: DASHBOARD
+  // =============================================================
+  function renderDashboard() {
+    const seen = seenCount(progress.pagesViewed);
+    const passedCount = sections.filter((s) => passed(s)).length;
+    const pct = Math.round(((seen / totalPages()) * 0.5 + (passedCount / sections.length) * 0.5) * 100);
+    const done = passedCount === sections.length;
+
+    $app.className = "container";
+    $app.innerHTML = `
+      <div class="card">
+        <div class="spread">
+          <div>
+            <h1>Welcome, ${esc(user.name.split(" ")[0])}</h1>
+            <div class="muted">${esc(content.title)} · ${sections.length} sections · ${sections.length} quizzes · pass mark ${cfg.passingPercent}%</div>
+          </div>
+          ${done ? `<span class="badge good" style="font-size:14px;padding:6px 14px">Training complete</span>` : ""}
+        </div>
+        <div style="margin-top:16px" class="spread small muted"><span>Overall progress</span><span>${pct}%</span></div>
+        <div class="progress" style="margin-top:6px"><span style="width:${pct}%"></span></div>
+      </div>
+      ${isAdmin() ? `<div class="callout" style="margin-top:0">
+        <strong>Admin view:</strong> every section and quiz is open for you, so you can review them in any order. Your own quiz attempts don't appear in the new hire reports. To change lessons or questions, go to <a href="#/admin/content">Admin → Lessons &amp; quizzes</a>.</div>` : ""}
+      ${sections.map((s, i) => sectionCard(s, i)).join("")}
+      <p class="small muted">Content last reviewed ${esc(content.lastReviewed)}. This is internal training, not legal advice.</p>`;
+
+    $app.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => go(b.dataset.go)));
+  }
+
+  function sectionCard(s, i) {
+    const open = unlocked(i);
+    const isPassed = passed(s);
+    const seen = pagesSeen(s);
+    const best = bestFor(s.quiz.id);
+    const tries = attemptsFor(s.quiz.id).length;
+    let status, action;
+    if (isAdmin()) {
+      status = best !== null ? `<span class="badge ${isPassed ? "good" : "bad"}">Your best on Quiz ${quizNumber(i)}: ${best}%</span>` : `<span class="badge accent">Admin preview</span>`;
+      action = `<div class="row"><button class="btn secondary" data-go="#/s/${s.id}/1">Open lessons</button><button class="btn" data-go="#/quiz/${s.id}">Quiz ${quizNumber(i)}</button></div>`;
+    } else if (!open) {
+      status = `<span class="badge">Locked: pass Quiz ${quizNumber(i - 1)} first</span>`;
+      action = `<button class="btn secondary" disabled>Locked</button>`;
+    } else if (isPassed) {
+      status = `<span class="badge good">Quiz ${quizNumber(i)} passed · best ${best}%</span>`;
+      action = `<button class="btn secondary" data-go="#/s/${s.id}/1">Review</button>`;
+    } else if (seen === s.pages.length) {
+      status = tries
+        ? `<span class="badge bad">Quiz ${quizNumber(i)}: best ${best}% · ${tries} attempt${tries > 1 ? "s" : ""}</span>`
+        : `<span class="badge accent">Ready for Quiz ${quizNumber(i)}</span>`;
+      action = `<button class="btn" data-go="#/quiz/${s.id}">${tries ? "Retake" : "Take"} Quiz ${quizNumber(i)}</button>`;
+    } else {
+      status = `<span class="badge">${seen} of ${s.pages.length} pages read</span>`;
+      const next = s.pages.findIndex((p) => !progress.pagesViewed[p.id]) + 1 || 1;
+      action = `<button class="btn" data-go="#/s/${s.id}/${next}">${seen ? "Continue" : "Start"}</button>`;
+    }
+    return `
+      <div class="card section-card ${isPassed ? "done" : ""} ${open ? "" : "locked"}">
+        <div class="section-num">${isPassed ? "✓" : i + 1}</div>
+        <div>
+          <h2 style="margin-bottom:2px">Section ${i + 1}: ${esc(s.title)}</h2>
+          <div class="muted small" style="margin-bottom:8px">${esc(s.summary)} · ${s.pages.length} pages + Quiz ${quizNumber(i)} (${s.quiz.questions.length} questions)</div>
+          ${status}
+        </div>
+        <div>${action}</div>
+      </div>`;
+  }
+
+  // =============================================================
+  //  LEARNER: LESSON PAGE
+  // =============================================================
+  async function renderPage(sid, n) {
+    const i = sections.findIndex((s) => s.id === sid);
+    const s = sections[i];
+    if (!s || !unlocked(i)) return go("#/");
+    n = Math.min(Math.max(1, n), s.pages.length);
+    const page = s.pages[n - 1];
+
+    if (!progress.pagesViewed[page.id]) {
+      progress.pagesViewed[page.id] = new Date().toISOString();
+      db.markPageViewed(user.id, page.id).catch(console.error);
+    }
+    const last = n === s.pages.length;
+    const ready = quizReady(s);
+
+    $app.className = "container";
+    $app.innerHTML = `
+      <div class="card">
+        <div class="lesson-head">
+          <div class="crumbs"><a href="#/">My training</a> › Section ${i + 1}: ${esc(s.title)} › Page ${n} of ${s.pages.length}</div>
+          <h1>${esc(page.title)}</h1>
+        </div>
+        <div class="lesson-body">${page.body}</div>
+        <div class="pager">
+          <button class="btn secondary" id="prev" ${n === 1 ? "disabled" : ""}>← Previous</button>
+          <div class="dots">${s.pages.map((p, k) => `<span class="${k === n - 1 ? "on" : progress.pagesViewed[p.id] ? "seen" : ""}" title="${esc(p.title)}"></span>`).join("")}</div>
+          ${last
+            ? `<button class="btn" id="next" ${ready ? "" : "disabled title='Open every page in this section first'"}>Go to Quiz ${quizNumber(i)} →</button>`
+            : `<button class="btn" id="next">Next →</button>`}
+        </div>
+      </div>`;
+    document.getElementById("prev").onclick = () => go(`#/s/${sid}/${n - 1}`);
+    document.getElementById("next").onclick = () => go(last ? `#/quiz/${sid}` : `#/s/${sid}/${n + 1}`);
+    window.scrollTo(0, 0);
+  }
+
+  // =============================================================
+  //  LEARNER: QUIZ
+  // =============================================================
+  function renderQuiz(sid) {
+    const i = sections.findIndex((s) => s.id === sid);
+    const s = sections[i];
+    if (!s || !unlocked(i)) return go("#/");
+    if (!quizReady(s)) return go(`#/s/${sid}/1`);
+    const q = s.quiz;
+    const prevBest = bestFor(q.id);
+
+    $app.className = "container";
+    $app.innerHTML = `
+      <div class="card">
+        <div class="crumbs"><a href="#/">My training</a> › Section ${i + 1}: ${esc(s.title)}</div>
+        <h1>Quiz ${quizNumber(i)}: ${esc(q.title)}</h1>
+        <div class="muted">${q.questions.length} questions · you need ${cfg.passingPercent}% (${Math.ceil((cfg.passingPercent / 100) * q.questions.length)} correct) to pass${prevBest !== null ? ` · your best so far: ${prevBest}%` : ""}</div>
+      </div>
+      <form class="card" id="quiz-form">
+        ${q.questions.map((qq, k) => `
+          <div class="question" data-q="${k}">
+            <div class="q-prompt">${k + 1}. ${esc(qq.prompt)}</div>
+            ${qq.options.map((o, j) => `
+              <label class="option"><input type="radio" name="q${k}" value="${j}" /> <span>${esc(o)}</span></label>`).join("")}
+          </div>`).join("")}
+        <div id="quiz-error"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" type="submit">Submit Quiz ${quizNumber(i)}</button>
+          <a class="btn secondary" href="#/s/${sid}/1">Review lessons</a>
+        </div>
+      </form>`;
+    window.scrollTo(0, 0);
+
+    document.getElementById("quiz-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const answers = q.questions.map((_, k) => {
+        const c = document.querySelector(`input[name="q${k}"]:checked`);
+        return c ? Number(c.value) : null;
+      });
+      const missing = answers.map((a, k) => (a === null ? k + 1 : null)).filter(Boolean);
+      if (missing.length) {
+        document.getElementById("quiz-error").innerHTML = `<div class="error">Please answer every question. Unanswered: ${missing.join(", ")}.</div>`;
+        return;
+      }
+      const score = answers.filter((a, k) => a === q.questions[k].answer).length;
+      const total = q.questions.length;
+      const percent = Math.round((score / total) * 1000) / 10;
+      const attempt = {
+        quizId: q.id, score, total, percent, passed: percent >= cfg.passingPercent,
+        answers: Object.fromEntries(q.questions.map((qq, k) => [qq.id, answers[k]])),
+      };
+      const btn = e.submitter; if (btn) btn.disabled = true;
+      try {
+        await db.recordAttempt(user.id, attempt);
+        progress.attempts.push({ ...attempt, userId: user.id, at: new Date().toISOString() });
+        renderQuizResult(i, attempt, answers);
+      } catch (ex) {
+        if (btn) btn.disabled = false;
+        document.getElementById("quiz-error").innerHTML = `<div class="error">Couldn't save your result: ${esc(ex.message)}. Please try again.</div>`;
+      }
+    };
+  }
+
+  function renderQuizResult(i, attempt, answers) {
+    const s = sections[i];
+    const q = s.quiz;
+    const reveal = attempt.passed || cfg.revealAnswersOnFail;
+    const nextIdx = i + 1 < sections.length ? i + 1 : null;
+
+    $app.innerHTML = `
+      <div class="card result-box ${attempt.passed ? "pass" : "fail"}">
+        <div class="muted">Quiz ${quizNumber(i)}: ${esc(q.title)}</div>
+        <div class="result-score">${attempt.percent}%</div>
+        <div>${attempt.score} of ${attempt.total} correct</div>
+        <h2 style="margin-top:14px">${attempt.passed ? "Passed!" : `Not quite. You need ${cfg.passingPercent}% to pass.`}</h2>
+        <p class="muted">${attempt.passed
+          ? nextIdx !== null ? `Section ${nextIdx + 1} is now unlocked.` : "You've finished every section of the training."
+          : "Review the questions marked below and the lesson pages, then try again. There's no limit on retakes."}</p>
+        <div class="row" style="justify-content:center">
+          ${attempt.passed
+            ? nextIdx !== null ? `<a class="btn" href="#/s/${sections[nextIdx].id}/1">Start Section ${nextIdx + 1} →</a>` : `<a class="btn" href="#/">Back to my training</a>`
+            : `<a class="btn" href="#/s/${s.id}/1">Review lessons</a><a class="btn secondary" href="#/quiz/${s.id}?retake=${Date.now()}">Retake Quiz ${quizNumber(i)}</a>`}
+        </div>
+      </div>
+      <div class="card">
+        <h2>Your answers</h2>
+        ${q.questions.map((qq, k) => {
+          const right = answers[k] === qq.answer;
+          return `<div class="question">
+            <div class="q-prompt">${right ? "✅" : "❌"} ${k + 1}. ${esc(qq.prompt)}</div>
+            ${qq.options.map((o, j) => {
+              let cls = "";
+              if (j === answers[k]) cls = right ? "correct" : "wrong";
+              else if (reveal && j === qq.answer) cls = "correct";
+              return `<div class="option ${cls}" style="cursor:default"><span>${esc(o)}</span></div>`;
+            }).join("")}
+            ${reveal ? `<div class="explain">${esc(qq.explanation)}</div>` : ""}
+          </div>`;
+        }).join("")}
+      </div>`;
+    window.scrollTo(0, 0);
+  }
+
+  // =============================================================
+  //  ADMIN
+  // =============================================================
+  async function loadAdminData() {
+    const [people, all] = await Promise.all([db.listLearners(), db.getAllProgress()]);
+    return people.map((p) => {
+      const views = Object.fromEntries(all.views.filter((v) => v.user_id === p.id).map((v) => [v.page_id, v.viewed_at]));
+      const attempts = all.attempts.filter((a) => a.userId === p.id);
+      const quizzes = sections.map((s) => ({
+        best: bestFor(s.quiz.id, attempts),
+        tries: attemptsFor(s.quiz.id, attempts).length,
+        passed: passed(s, attempts),
+      }));
+      const times = [...Object.values(views), ...attempts.map((a) => a.at)].filter(Boolean).sort();
+      return {
+        ...p, views, attempts, quizzes,
+        pagesSeen: seenCount(views),
+        passedCount: quizzes.filter((q) => q.passed).length,
+        lastActive: times[times.length - 1] || null,
+      };
+    });
+  }
+
+  function statusOf(r) {
+    if (r.passedCount === sections.length) return `<span class="badge good">Complete</span>`;
+    if (!r.pagesSeen && !r.attempts.length) return `<span class="badge">Not started</span>`;
+    return `<span class="badge accent">In progress</span>`;
+  }
+
+  function adminTabs(active) {
+    return `<div class="tabs">
+      <a href="#/admin" class="${active === "people" ? "on" : ""}">New hires &amp; scores</a>
+      <a href="#/admin/content" class="${active === "content" ? "on" : ""}">Lessons &amp; quizzes</a>
+    </div>`;
+  }
+
+  async function renderAdmin() {
+    if (user.role !== "admin") return go("#/");
+    $app.className = "container";
+    $app.innerHTML = `<div class="card muted">Loading results…</div>`;
+    let rows;
+    try { rows = await loadAdminData(); }
+    catch (ex) { $app.innerHTML = `<div class="error">Couldn't load results: ${esc(ex.message)}</div>`; return; }
+
+    const cands = rows.filter((r) => r.role !== "admin");
+    const complete = cands.filter((r) => r.passedCount === sections.length).length;
+    const allAttempts = cands.flatMap((r) => r.attempts);
+    const passRate = allAttempts.length ? Math.round((allAttempts.filter((a) => a.passed).length / allAttempts.length) * 100) : null;
+
+    $app.innerHTML = `
+      ${adminTabs("people")}
+      <div class="spread" style="margin-bottom:14px">
+        <div><h1>Admin dashboard</h1><div class="muted">Progress and quiz scores for every new hire. Pass mark: ${cfg.passingPercent}%.</div></div>
+        <button class="btn secondary" id="export">Export scores (CSV)</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v">${cands.length}</div><div class="l">New hires</div></div>
+        <div class="stat"><div class="v">${complete}</div><div class="l">Completed training</div></div>
+        <div class="stat"><div class="v">${cands.length - complete}</div><div class="l">In progress / not started</div></div>
+        <div class="stat"><div class="v">${passRate === null ? "—" : passRate + "%"}</div><div class="l">Quiz attempts passed</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Add a new hire</h2>
+        <p class="muted small" style="margin-top:0">${db.mode === "demo"
+          ? "Demo mode: this creates a local account with password welcome123."
+          : "They'll get an email invitation with a link to set their password."}</p>
+        <form id="invite" class="invite-grid">
+          <div><label for="inv-name">Full name</label><input id="inv-name" required /></div>
+          <div><label for="inv-email">Email</label><input id="inv-email" type="email" required /></div>
+          <div><label for="inv-role">Role</label><select id="inv-role"><option value="candidate">New hire</option><option value="admin">Admin</option></select></div>
+          <div><button class="btn" type="submit">Send invite</button></div>
+        </form>
+        <div id="invite-msg" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <div class="spread"><h2>New hires</h2><input id="filter" placeholder="Search name or email" style="max-width:260px" /></div>
+        <div class="table-wrap"><table class="admin-table">
+          <thead><tr>
+            <th>Name</th><th>Status</th><th class="num">Pages</th>
+            ${sections.map((s, i) => `<th class="num" title="${esc(s.quiz.title)}">Quiz ${quizNumber(i)}</th>`).join("")}
+            <th>Last active</th>
+          </tr></thead>
+          <tbody id="rows">
+            ${cands.length ? cands.map((r) => `
+              <tr class="clickable" data-id="${esc(r.id)}" data-search="${esc((r.name + " " + r.email).toLowerCase())}">
+                <td><strong>${esc(r.name)}</strong><br><span class="small muted">${esc(r.email)}</span></td>
+                <td>${statusOf(r)}</td>
+                <td class="num">${r.pagesSeen}/${totalPages()}</td>
+                ${r.quizzes.map((q) => `<td class="num">${q.best === null ? `<span class="muted">—</span>` : `<span class="badge ${q.passed ? "good" : "bad"}">${q.best}%</span><br><span class="small muted">${q.tries} tr${q.tries === 1 ? "y" : "ies"}</span>`}</td>`).join("")}
+                <td class="small">${fmtDay(r.lastActive)}</td>
+              </tr>`).join("") : `<tr><td colspan="${4 + sections.length}" class="muted">No new hires yet. Add one above.</td></tr>`}
+          </tbody>
+        </table></div>
+        <p class="small muted">Click a row to see every attempt. Scores show each person's best attempt; green = passed.</p>
+      </div>`;
+
+    document.querySelectorAll("tr[data-id]").forEach((tr) => (tr.onclick = () => go(`#/admin/user/${encodeURIComponent(tr.dataset.id)}`)));
+    document.getElementById("filter").oninput = (e) => {
+      const t = e.target.value.toLowerCase();
+      document.querySelectorAll("tr[data-search]").forEach((tr) => (tr.hidden = !tr.dataset.search.includes(t)));
+    };
+    document.getElementById("export").onclick = () => exportCsv(cands);
+    document.getElementById("invite").onsubmit = async (e) => {
+      e.preventDefault();
+      const out = document.getElementById("invite-msg");
+      const btn = e.submitter; btn.disabled = true;
+      try {
+        const msg = await db.inviteUser(
+          document.getElementById("inv-email").value.trim(),
+          document.getElementById("inv-name").value.trim(),
+          document.getElementById("inv-role").value
+        );
+        out.innerHTML = `<div class="notice">${esc(msg)}</div>`;
+        setTimeout(renderAdmin, 1800);
+      } catch (ex) { out.innerHTML = `<div class="error">${esc(ex.message)}</div>`; btn.disabled = false; }
+    };
+  }
+
+  async function renderAdminUser(id) {
+    if (user.role !== "admin") return go("#/");
+    $app.innerHTML = `<div class="card muted">Loading…</div>`;
+    const rows = await loadAdminData();
+    const r = rows.find((x) => x.id === id);
+    if (!r) { $app.innerHTML = `<div class="error">Person not found.</div>`; return; }
+
+    $app.innerHTML = `
+      <div class="crumbs"><a href="#/admin">Admin</a> › ${esc(r.name)}</div>
+      <div class="card">
+        <div class="spread">
+          <div><h1>${esc(r.name)}</h1><div class="muted">${esc(r.email)} · added ${fmtDay(r.createdAt)} · last active ${fmtDate(r.lastActive)}</div></div>
+          ${statusOf(r)}
+        </div>
+      </div>
+      ${sections.map((s, i) => {
+        const att = attemptsFor(s.quiz.id, r.attempts);
+        const seen = pagesSeen(s, r.views);
+        return `<div class="card">
+          <div class="spread">
+            <h2>Section ${i + 1}: ${esc(s.title)}</h2>
+            <span class="small muted">${seen}/${s.pages.length} pages read</span>
+          </div>
+          <h3>Quiz ${quizNumber(i)}: ${esc(s.quiz.title)}</h3>
+          ${att.length ? `<div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Date</th><th class="num">Score</th><th class="num">Result</th><th>Questions missed</th></tr></thead>
+            <tbody>${att.map((a, k) => {
+              const missed = s.quiz.questions.map((qq, n) => (a.answers && a.answers[qq.id] !== qq.answer ? n + 1 : null)).filter(Boolean);
+              return `<tr><td>${k + 1}</td><td>${fmtDate(a.at)}</td><td class="num">${a.score}/${a.total} (${a.percent}%)</td>
+                <td class="num"><span class="badge ${a.passed ? "good" : "bad"}">${a.passed ? "Pass" : "Fail"}</span></td>
+                <td class="small">${missed.length ? "Q" + missed.join(", Q") : "None"}</td></tr>`;
+            }).join("")}</tbody></table></div>` : `<p class="muted">No attempts yet.</p>`}
+        </div>`;
+      }).join("")}`;
+  }
+
+  function exportCsv(rows) {
+    const head = ["Name", "Email", "Status", "Pages read", `Pages total`, ...sections.flatMap((s, i) => [`Quiz ${i + 1} best %`, `Quiz ${i + 1} attempts`, `Quiz ${i + 1} passed`]), "Last active"];
+    const lines = rows.map((r) => [
+      r.name, r.email, r.passedCount === sections.length ? "Complete" : r.pagesSeen || r.attempts.length ? "In progress" : "Not started",
+      r.pagesSeen, totalPages(),
+      ...r.quizzes.flatMap((q) => [q.best ?? "", q.tries, q.passed ? "Yes" : "No"]),
+      r.lastActive || "",
+    ]);
+    const csv = [head, ...lines].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = `training-scores-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  }
+
+  // =============================================================
+  //  ROUTER
+  // =============================================================
+  async function route(refresh) {
+    if (db.needsPasswordSetup() && !route.pwDone) { route.pwDone = true; return renderSetPassword(); }
+    if (!user || refresh) user = await db.getUser();
+    if (!user) return renderLogin();
+    if (!progress || refresh || progress.userId !== user.id) {
+      progress = await db.getProgress(user.id);
+      progress.userId = user.id;
+    }
+    if (contentLoadedFor !== user.id || refresh) {
+      const edited = await db.getContent().catch(() => null);
+      setContent(edited && edited.sections && edited.sections.length ? edited : JSON.parse(JSON.stringify(ORIGINAL_CONTENT)));
+      contentLoadedFor = user.id;
+    }
+    renderNav();
+
+    const h = location.hash.replace(/\?.*$/, "");
+    if (h.startsWith("#/admin/content")) {
+      if (!isAdmin()) return go("#/");
+      const sid = decodeURIComponent(h.slice("#/admin/content".length).replace(/^\//, ""));
+      return window.ContentEditor.render($app, {
+        sectionId: sid || null, content, original: ORIGINAL_CONTENT, db, esc, go, cfg, tabs: adminTabs("content"),
+        onSaved: (c) => setContent(JSON.parse(JSON.stringify(c))),
+      });
+    }
+    let m;
+    if ((m = h.match(/^#\/s\/([^/]+)\/(\d+)$/))) return renderPage(m[1], Number(m[2]));
+    if ((m = h.match(/^#\/quiz\/([^/]+)$/))) return renderQuiz(m[1]);
+    if ((m = h.match(/^#\/admin\/user\/(.+)$/))) return renderAdminUser(decodeURIComponent(m[1]));
+    if (h === "#/admin") return renderAdmin();
+    return renderDashboard();
+  }
+
+  applyBranding();
+  window.addEventListener("hashchange", () => route().catch(showFatal));
+  route().catch(showFatal);
+
+  function showFatal(ex) {
+    console.error(ex);
+    $app.className = "container";
+    $app.innerHTML = `<div class="card"><h2>Something went wrong</h2><div class="error">${esc(ex.message || ex)}</div><p class="small muted">If this keeps happening, check the Supabase settings in js/config.js.</p></div>`;
+  }
+})();
+
+</script>
+</body>
+</html>
